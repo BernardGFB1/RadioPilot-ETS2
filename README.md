@@ -19,15 +19,17 @@
 
 Under **Assets**, choose the **RadioPilot** ZIP. Extract the entire archive and run **`RadioPilot.exe`**. Keep the `files` folder next to it.
 
+
 ## What happens when you press →?
 
 | ETS2 radio · Next station | Spotify or Apple Music · Next track |
 | :---: | :---: |
 | [![The ETS2 radio sign is blue and D-pad right selects the next station](docs/radio-en.png)](docs/radio-en.png) | [![The Spotify sign is blue and D-pad right skips to the next track](docs/music-en.png)](docs/music-en.png) |
 
-The **blue sign** is the source your wheel controls. The grey sign shows which button switches to it. The input you are pressing lights up in **yellow**.
+The **blue sign** is the source of your wheel controls. The grey sign shows which button switches to it. The input you are pressing lights up in **yellow**.
 
-On this Logitech G923, **Button 1** switches sources. Pick any free button on your own wheel. The screenshots use a sample profile and track. Click either image to enlarge it.
+On this Logitech G923, **Button 1** switches sources. Pick any free button on your own Logitech wheel. The screenshots use a sample profile and track. Click either image to enlarge it.
+
 
 ## Set up your wheel
 
@@ -41,6 +43,7 @@ On this Logitech G923, **Button 1** switches sources. Pick any free button on yo
   <a href="docs/setup-en.png"><img src="docs/setup-en.png" width="640" alt="RadioPilot settings with a Steam profile, the G923 source button and the Install in ETS2 option"></a>
 </p>
 
+
 ## First drive
 
 - In **Controls**, select **Test buttons** and press each control. It should light up in yellow. End the test before driving.
@@ -49,19 +52,21 @@ On this Logitech G923, **Button 1** switches sources. Pick any free button on yo
 
 | Wheel input | ETS2 radio | Spotify or Apple Music |
 | --- | --- | --- |
-| Tap source | Switch to music | Switch to radio |
+| Tap 'source' | Switch to music | Switch to radio |
 | Previous / next | Change station | Change track |
 | Volume up / down | Adjust radio | Adjust app volume in the Windows mixer |
-| Hold source for 1 second, then release | Toggle radio | Play or pause |
-| Hold source for 2 seconds, then release | Toggle radio only | Toggle radio without changing controls |
+| Hold 'source' for 1 second, then release | Toggle radio | Play or pause |
+| Hold 'source' for 2 seconds, then release | Toggle radio only | Toggle radio without changing controls |
 
 **Both sources playing or both silent?** Hold the source button for two seconds and release it. The game exposes a radio toggle command without reporting whether a station is playing. After you change the radio in the in-game menu, the sound may not match the blue sign in RadioPilot.
 
+
 Hold a volume button to repeat the adjustment. Choose a step of 2, 5 or 10 percentage points in **Settings**. RadioPilot changes the selected app’s volume in the Windows mixer.
+
 
 ## Compatibility and support
 
-- Requires .NET Framework 4.8, 64-bit ETS2 and a DirectInput controller. The Logitech G923 was tested in ETS2. Additional mappings were tested with sample profiles.
+- The app requires .NET Framework 4.8, 64-bit ETS2 and a DirectInput controller. The Logitech G923 was tested in ETS2. Additional mappings were tested with sample profiles.
 - Up to 128 buttons and four four-way D-pads are supported on one controller. The source switch needs a regular button. Axes and button combinations are unsupported. Choose a button free of other shortcuts.
 - Use the local Windows Spotify or Apple Music app. Browser playback and remote Spotify Connect devices are unsupported. Player metadata and commands depend on the Windows media session. The overlay works best in borderless windowed mode.
 - If the game or Steam Cloud changes your bindings, close ETS2 and reload the profile. Check `game.log.txt` for `[RadioPilot] Source switch v2 ready`. A different plugin binary will not be overwritten. Use the original package to remove it first.
@@ -71,18 +76,19 @@ Hold a volume button to repeat the adjustment. Choose a step of 2, 5 or 10 perce
 <details>
 <summary>My wheel or profile is missing</summary>
 
-If you see the [empty controls screen](docs/controls.png), check the wheel in Windows with `joy.cpl`. Select it in ETS2, save your profile and close the game. Choose **Settings → Reload** in RadioPilot. If you have several devices, select the correct one at the top.
+If you see the [empty controls screen](docs/controls.png) message, check the wheel in Windows with `joy.cpl`. Select it in ETS2, save your profile and close the game. Choose **Settings → Reload** in RadioPilot. If you have several devices, select the correct one at the top.
 
 </details>
 
 <details>
 <summary>Remove the integration or recover a backup</summary>
 
-Close ETS2. Select the matching profile and wheel in **Settings** and choose **Disconnect profile**. RadioPilot backs up the current state, removes its conditions from the bindings and removes the matching plugin when no other detected profile needs it. Check custom profile locations separately. If needed, restore the original `controls.sii` from its timestamped `.bak` file while the game is closed.
+Close Euro Truck Simulator 2. Select the matching profile and wheel in **Settings** and choose **Disconnect profile**. RadioPilot backs up the current state, removes its conditions from the bindings and removes the matching plugin when no other detected profile needs it. Check custom profile locations separately. If needed, restore the original `controls.sii` from its timestamped `.bak` file while the game is closed.
 
 </details>
 
 [Report a problem](https://github.com/BernardGFB1/RadioPilot-ETS2/issues/new) with your wheel model, RadioPilot version and steps to reproduce it. Please leave out your settings file and private profile paths.
+
 
 ## Build from source
 

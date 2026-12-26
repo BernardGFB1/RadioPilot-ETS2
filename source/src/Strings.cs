@@ -69,7 +69,7 @@ namespace RadioPilot {
         public static string Refresh => Polish ? "Odśwież urządzenia" : "Refresh devices";
         public static string SourceName => Polish ? "Źródło" : "Source";
         public static string ActiveSource => Polish ? "Aktywne źródło" : "Active source";
-        public static string PressKey => Polish ? "Włącza przycisk" : "Press button";
+        public static string PressKey => Polish ? "Naciśnij przycisk" : "Press button";
         public static string LastInput => Polish ? "Ostatnie wejście" : "Last input";
         public static string Press => Polish ? "Naciśnij przycisk" : "Press a button";
         public static string Bindings => Polish ? "Przyciski na kierownicy" : "Wheel buttons";

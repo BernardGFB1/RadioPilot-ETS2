@@ -146,7 +146,7 @@
        </Button>
        <Border Height="15" Width="1" Margin="6,0" Background="#494A4C"/>
        <Button Name="Apple" Width="132" ToolTip="{DynamicResource uiAppleControl}">
-        <StackPanel Orientation="Horizontal"><Path Fill="{Binding Foreground,ElementName=Apple}" Data="M5,3 L17,0 V13 C17,17 10,17 10,14 C10,12 12,11 15,11 V5 L7,7 V16 C7,20 0,20 0,17 C0,15 2,14 5,14Z"/><TextBlock Margin="8,0,0,0" Text="Apple Music"/></StackPanel>
+        <StackPanel Orientation="Horizontal"><Path Name="AppleTab" Height="20" Stretch="Uniform" Fill="{Binding Foreground,ElementName=Apple}"/><TextBlock Margin="8,0,0,0" Text="Apple Music"/></StackPanel>
        </Button>
       </StackPanel>
       <Grid Width="274" Height="274">
@@ -202,21 +202,17 @@
       <Grid Height="188">
        <Grid.ColumnDefinitions><ColumnDefinition Width="188"/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
        <Viewbox><Canvas Name="WheelArt" Width="232" Height="232"/></Viewbox>
-       <!-- Two signs on one pair of posts. The lit one is what the wheel controls. -->
+       <!-- One sign per source. The lit one is what the wheel controls. -->
        <Grid Grid.Column="2">
-        <Grid.RowDefinitions><RowDefinition Height="88"/><RowDefinition Height="12"/><RowDefinition Height="88"/></Grid.RowDefinitions>
-        <Border Grid.Row="1" Width="8" Margin="48,0,0,0" HorizontalAlignment="Left" Background="{StaticResource steel}"/>
-        <Border Grid.Row="1" Width="8" Margin="0,0,48,0" HorizontalAlignment="Right" Background="{StaticResource steel}"/>
+        <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="8"/><RowDefinition/></Grid.RowDefinitions>
         <Border Name="RadioSign" Style="{StaticResource Sign}">
          <Border Name="RadioEdge" Style="{StaticResource Edge}">
           <DockPanel>
-           <Viewbox Width="56" Height="56" Margin="0,0,16,0"><Canvas Name="RadioArt" Width="64" Height="64"/></Viewbox>
+           <Viewbox Width="56" Height="56" Margin="0,0,14,0"><Canvas Name="RadioArt" Width="64" Height="64"/></Viewbox>
+           <ContentControl Name="RadioSide" DockPanel.Dock="Right" Focusable="False" Margin="8,0,6,0" VerticalAlignment="Center"/>
            <StackPanel VerticalAlignment="Center">
             <TextBlock Text="{DynamicResource uiRadio}" FontSize="20" FontWeight="SemiBold"/>
-            <Grid Height="28">
-             <TextBlock Name="RadioHint" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-             <ContentControl Name="RadioExit" Focusable="False" VerticalAlignment="Center"/>
-            </Grid>
+            <TextBlock Name="RadioHint" FontSize="14" Opacity=".85" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
            </StackPanel>
           </DockPanel>
          </Border>
@@ -224,13 +220,11 @@
         <Border Grid.Row="2" Name="PlayerSign" Style="{StaticResource Sign}">
          <Border Name="PlayerEdge" Style="{StaticResource Edge}">
           <DockPanel>
-           <Viewbox Width="56" Height="56" Margin="0,0,16,0"><Canvas Name="PlayerArt" Width="64" Height="64"/></Viewbox>
+           <Viewbox Width="56" Height="56" Margin="0,0,14,0"><Canvas Name="PlayerArt" Width="64" Height="64"/></Viewbox>
+           <ContentControl Name="PlayerSide" DockPanel.Dock="Right" Focusable="False" Margin="8,0,6,0" VerticalAlignment="Center"/>
            <StackPanel VerticalAlignment="Center">
             <TextBlock Name="PlayerName" FontSize="20" FontWeight="SemiBold"/>
-            <Grid Height="28">
-             <TextBlock Name="PlayerHint" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-             <ContentControl Name="PlayerExit" Focusable="False" VerticalAlignment="Center"/>
-            </Grid>
+            <TextBlock Name="PlayerHint" FontSize="14" Opacity=".85" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
            </StackPanel>
           </DockPanel>
          </Border>

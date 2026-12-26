@@ -25,7 +25,7 @@ namespace RadioPilot {
             return p;
         }
 
-        // One tile per input: an arrow for a D-pad direction, a number for a button.
+        // One tile per input: a square arrow for a D-pad direction, a round number for a button.
         Border Tile(int key,bool strong) {
             var paint=Ink(strong?"ink":"white");
             FrameworkElement face;
@@ -33,7 +33,7 @@ namespace RadioPilot {
                 RenderTransform=new RotateTransform(key%4*90),HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
             else face=new TextBlock{Text=(key+1).ToString(),FontSize=15,FontWeight=FontWeights.SemiBold,Foreground=paint,Padding=new Thickness(0,2,0,0),
                 HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
-            return new Border{Width=28,Height=28,CornerRadius=new CornerRadius(5),BorderThickness=new Thickness(strong?0:1.5),
+            return new Border{MinWidth=28,Height=28,Padding=new Thickness(key<128?4:0,0,key<128?4:0,0),CornerRadius=new CornerRadius(key<128?14:5),BorderThickness=new Thickness(strong?0:1.5),
                 BorderBrush=Ink("dim"),Background=strong?Ink("white"):Brushes.Transparent,Child=face};
         }
         static void PaintTile(Border tile,Brush back,Brush face) {
@@ -41,9 +41,9 @@ namespace RadioPilot {
             var path=tile.Child as Path;
             if (path!=null) path.Fill=face; else ((TextBlock)tile.Child).Foreground=face;
         }
-        StackPanel KeyFace(int key,Brush text,bool strong,string word=null) {
+        StackPanel KeyFace(int key,Brush text,bool strong) {
             var face=new StackPanel{Orientation=Orientation.Horizontal};
-            face.Children.Add(new TextBlock{Text=word??(key<128?L.Button.Trim():L.Hat+(1+(key-128)/4)),FontSize=14,Foreground=text,
+            face.Children.Add(new TextBlock{Text=key<128?L.Button.Trim():L.Hat+(1+(key-128)/4),FontSize=14,Foreground=text,
                 Margin=new Thickness(0,0,10,0),Padding=new Thickness(0,2,0,0),VerticalAlignment=VerticalAlignment.Center});
             face.Children.Add(Tile(key,strong));
             return face;
@@ -55,6 +55,7 @@ namespace RadioPilot {
         }
 
         void DrawHardware() {
+            Get<Path>("AppleTab").Data=Geometry.Parse(AppleNote);
             DrawRecord(Get<Canvas>("Record"));
             DrawWheel(Get<Canvas>("WheelArt"));
             LastInput("—");
@@ -78,24 +79,38 @@ namespace RadioPilot {
             Circle(album,137,137,4,black,Color("#FFC192"),1);
             At(album,new TextBlock{Text="S T E R E O",FontFamily=new FontFamily("Consolas"),FontSize=8,Foreground=black},115,150);
         }
-        // Black pictograms on a white field, as on motorway information signs.
+        // Current app icons, redrawn as vectors on a 64 and a 24 unit grid.
+        const string AppleNote="M44.88,8.56 L23.88,15.84 C23.1,16.15 22.69,16.9 22.69,17.88 L22.65,41.6 C22.65,42.6 22.3,43 21.4,43.2 L18.65,43.63 C14.9,44.5 11.98,47.6 11.98,50.9 C11.98,53.5 13.9,55.3 16.75,55.3 C21.8,55.3 25.65,51.5 25.65,46.13 L25.63,28.13 C25.63,27.3 25.9,26.9 26.88,26.58 L42.88,21.03 C43.6,20.8 43.93,21.1 43.93,21.88 L43.91,34.4 C43.9,35.2 43.7,35.55 43.13,35.67 L40.41,36.13 C36.2,37.1 33.24,40.2 33.24,43.4 C33.24,46.1 35.1,47.95 38,47.95 C43,47.95 46.88,44.1 46.88,38.63 L46.89,10 C46.89,8.7 46.1,8.15 44.88,8.56Z";
+        const string SpotifyMark="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z";
+        // A lit sign has a light field, a dark one a dark field. Apple Music ships both of these variants itself.
         void DrawPictogram(string name,bool active) {
             var c=Get<Canvas>(name+"Art");
             c.Children.Clear();
-            var ink=Ink("ink"); var field=active?Ink("white"):Color("#8D9395");
-            c.Children.Add(new Border{Width=64,Height=64,CornerRadius=new CornerRadius(4),Background=field});
+            var ink=active?Ink("ink"):Ink("white"); var field=active?Ink("white"):Color("#0F1112");
+            c.Children.Add(new Border{Width=64,Height=64,CornerRadius=new CornerRadius(14),Background=field});
             if (name=="Radio") {
-                ShapePath(c,"M17,28 L45,13",null,ink,3);
-                ShapePath(c,"M13,26 H51 Q54,26 54,29 V49 Q54,52 51,52 H13 Q10,52 10,49 V29 Q10,26 13,26Z",ink);
-                Circle(c,22,39,7.5,field); Circle(c,22,39,3,ink);
-                ShapePath(c,"M34,33 H49 V37 H34Z M34,42 H38 V46 H34Z M42,42 H49 V46 H42Z",field);
-            } else {
-                ShapePath(c,"M23,18 L51,11 V41 H46.5 V21.1 L27.5,25.9 V47 H23Z",ink);
-                foreach(var x in new[]{new Point(19.5,47),new Point(43,41)}) {
-                    var head=new Ellipse{Width=17,Height=12.5,Fill=ink,RenderTransformOrigin=new Point(.5,.5),RenderTransform=new RotateTransform(-18)};
-                    At(c,head,x.X-8.5,x.Y-6.25);
-                }
+                ShapePath(c,"M18,27 L45,14",null,ink,3);
+                ShapePath(c,"M14,25 H50 Q54,25 54,29 V47 Q54,51 50,51 H14 Q10,51 10,47 V29 Q10,25 14,25Z",ink);
+                Circle(c,22.5,38,7.5,field); Circle(c,22.5,38,3,ink);
+                ShapePath(c,"M35,32 H48 V36 H35Z M35,41 H39 V45 H35Z M43,41 H48 V45 H43Z",field);
+            } else if (s.Player==1) ShapePath(c,AppleNote,ink);
+            else ShapePath(c,SpotifyMark,Color("#1ED760")).RenderTransform=new MatrixTransform(1.92,0,0,1.92,8.96,8.96);
+        }
+        // Right end of a sign: the wheel when it drives this source, otherwise the button that switches to it.
+        FrameworkElement SignSide(bool active) {
+            if (active) {
+                var c=new Canvas{Width=32,Height=32};
+                Circle(c,16,16,15,null,Ink("white"),3);
+                ShapePath(c,"M3,16 H12 M20,16 H29 M16,20 V29",null,Ink("white"),3);
+                Circle(c,16,16,4,Ink("white"));
+                return c;
             }
+            var key=Tile(s.Bindings[2],true);
+            bool round=s.Bindings[2]<128;
+            key.Height=key.MinWidth=36; key.CornerRadius=new CornerRadius(round?18:6); key.Padding=new Thickness(round?8:0,0,round?8:0,0);
+            var number=key.Child as TextBlock;
+            if (number!=null) number.FontSize=18;
+            return key;
         }
         // Flat manual-style drawing. Only the five controls RadioPilot uses stand out.
         void DrawWheel(Canvas c) {
@@ -142,10 +157,10 @@ namespace RadioPilot {
             DrawPictogram("Radio",radio); DrawPictogram("Player",player);
             Text("PlayerName").Text=Player.Names[s.Player];
             bool exit=linked && s.Bindings[2]>=0;
-            Text("RadioHint").Text=radio?L.ActiveSource:linked?"":L.Unlinked;
-            Text("PlayerHint").Text=player?L.ActiveSource:linked?"":L.Unlinked;
-            Get<ContentControl>("RadioExit").Content=exit && music?KeyFace(s.Bindings[2],Ink("dim"),true,L.PressKey):null;
-            Get<ContentControl>("PlayerExit").Content=exit && !music?KeyFace(s.Bindings[2],Ink("dim"),true,L.PressKey):null;
+            Text("RadioHint").Text=radio?L.ActiveSource:exit?L.PressKey:linked?"":L.Unlinked;
+            Text("PlayerHint").Text=player?L.ActiveSource:exit?L.PressKey:linked?"":L.Unlinked;
+            Get<ContentControl>("RadioSide").Content=radio || exit?SignSide(radio):null;
+            Get<ContentControl>("PlayerSide").Content=player || exit?SignSide(player):null;
         }
         readonly bool[] lit=new bool[5];
         void PaintKey(int i) {

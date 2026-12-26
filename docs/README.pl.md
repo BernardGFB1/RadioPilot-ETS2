@@ -23,7 +23,9 @@ W sekcji **Assets** wybierz ZIP z nazwą **RadioPilot**. Rozpakuj całe archiwum
 
 | Radio ETS2 · Następna stacja | Spotify lub Apple Music · Następny utwór |
 | :---: | :---: |
-| [![Krzyżak G923 w prawo wybiera następną stację radia](radio-pl.png)](radio-pl.png) | [![Krzyżak G923 w prawo przełącza na kolejny utwór w Spotify](music-pl.png)](music-pl.png) |
+| [![Tablica Radio ETS2 świeci na niebiesko, a krzyżak w prawo wybiera następną stację](radio-pl.png)](radio-pl.png) | [![Tablica Spotify świeci na niebiesko, a krzyżak w prawo włącza następny utwór](music-pl.png)](music-pl.png) |
+
+**Niebieska tablica** to źródło, którym steruje kierownica. Szara to drugie źródło, a numer na niej to przycisk, który je włącza. Wciśnięty przycisk świeci na **żółto**.
 
 W tym przykładzie **Przycisk 1** na Logitech G923 przełącza źródło. Na swojej kierownicy wybierz dowolny wolny przycisk. Zrzuty pokazują przykładowy profil i utwór. Kliknij obraz, aby go powiększyć.
 
@@ -41,7 +43,7 @@ W tym przykładzie **Przycisk 1** na Logitech G923 przełącza źródło. Na swo
 
 ## Pierwsza jazda
 
-- W zakładce **Sterowanie** włącz **Test przycisków**. Sprawdź podświetlenia funkcji i zakończ test. W trakcie testu RadioPilot nie wysyła poleceń do odtwarzacza.
+- W zakładce **Sterowanie** włącz **Test przycisków** i wciśnij każdy z nich. Powinien zaświecić na żółto. Potem zakończ test. W trakcie testu RadioPilot nie wysyła poleceń do odtwarzacza.
 - W aplikacji Spotify lub Apple Music na Windows włącz utwór i wstrzymaj go. Wybierz ten sam odtwarzacz w RadioPilot i zminimalizuj program do zasobnika.
 - Uruchom ETS2. Jeśli gra zapyta o wtyczki SDK, włącz je. Wybierz stację radiową. Kierownica zaczyna w trybie radia. Na postoju, przy aktywnym oknie gry, zwolnij pozostałe przyciski i kliknij przycisk zmiany źródła.
 

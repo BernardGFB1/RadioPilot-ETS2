@@ -23,7 +23,9 @@ Under **Assets**, choose the **RadioPilot** ZIP. Extract the entire archive and 
 
 | ETS2 radio · Next station | Spotify or Apple Music · Next track |
 | :---: | :---: |
-| [![G923 D-pad right selects the next radio station](docs/radio-en.png)](docs/radio-en.png) | [![G923 D-pad right skips to the next Spotify track](docs/music-en.png)](docs/music-en.png) |
+| [![The ETS2 radio sign is blue and D-pad right selects the next station](docs/radio-en.png)](docs/radio-en.png) | [![The Spotify sign is blue and D-pad right skips to the next track](docs/music-en.png)](docs/music-en.png) |
+
+The **blue sign** is the source your wheel controls. The grey sign shows which button switches to it. The input you are pressing lights up in **yellow**.
 
 On this Logitech G923, **Button 1** switches sources. Pick any free button on your own wheel. The screenshots use a sample profile and track. Click either image to enlarge it.
 
@@ -41,7 +43,7 @@ On this Logitech G923, **Button 1** switches sources. Pick any free button on yo
 
 ## First drive
 
-- In **Controls**, select **Test buttons** and check the highlighted inputs. End the test before driving.
+- In **Controls**, select **Test buttons** and press each control. It should light up in yellow. End the test before driving.
 - Play a song in the Spotify or Apple Music desktop app and pause it. Choose that player in RadioPilot, then minimize RadioPilot to the system tray.
 - Launch ETS2, enable SDK plugins if prompted and start a station. The wheel starts in radio mode. While parked, keep ETS2 in focus, release the other controls and tap your source button.
 
@@ -53,7 +55,7 @@ On this Logitech G923, **Button 1** switches sources. Pick any free button on yo
 | Hold source for 1 second, then release | Toggle radio | Play or pause |
 | Hold source for 2 seconds, then release | Toggle radio only | Toggle radio without changing controls |
 
-**Both sources playing or both silent?** Hold the source button for two seconds and release it. The game exposes a radio toggle command without reporting whether a station is playing. Using the in-game menu can put the two sources out of sync.
+**Both sources playing or both silent?** Hold the source button for two seconds and release it. The game exposes a radio toggle command without reporting whether a station is playing. After you change the radio in the in-game menu, the sound may not match the blue sign in RadioPilot.
 
 Hold a volume button to repeat the adjustment. Choose a step of 2, 5 or 10 percentage points in **Settings**. RadioPilot changes the selected app’s volume in the Windows mixer.
 

@@ -1,0 +1,18 @@
+# Local settings and profile backups
+ustawienia.xml*
+controls.sii*
+*.bak
+*.log
+
+# Build products, SDK, local tools
+build/
+.vs/
+*.user
+*.obj
+*.pdb
+*.zip
+*.exe
+*.dll
+!/RadioPilot.exe
+!/files/RadioPilotInput.dll
+!/files/WheelAudio.dll

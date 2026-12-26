@@ -48,26 +48,28 @@ namespace RadioPilot {
             wheel.Reset();
             Get<Grid>("ControlsPage").Visibility=config?Visibility.Collapsed:Visibility.Visible;
             Get<Grid>("SettingsPage").Visibility=config?Visibility.Visible:Visibility.Collapsed;
-            Get<Border>("HomeLine").Visibility=config?Visibility.Hidden:Visibility.Visible;
-            Get<Border>("ConfigLine").Visibility=config?Visibility.Visible:Visibility.Hidden;
-            Btn("HomeTab").Foreground=Color(config?"#969A9D":"#FFFFFD");
-            Btn("ConfigTab").Foreground=Color(!config?"#969A9D":"#FFFFFD");
+            Paint(Btn("HomeTab"),config?null:"plate",config?"dim":"white");
+            Paint(Btn("ConfigTab"),config?"plate":null,config?"white":"dim");
             ShowSettings();
             DefaultNote();
         }
         void ConfigurationText() {
             Text("ProfileName").Text=Profiles.Name(s.ProfilePath);
             Text("GameFolder").Text=s.GameDirectory==null?L.BrowseGame:
-                (Directory.GetParent(s.GameDirectory)?.Parent?.Name??"Euro Truck Simulator 2")+"   /   win_x64";
+                (Directory.GetParent(s.GameDirectory)?.Parent?.Name??"Euro Truck Simulator 2");
             Btn("Folder").ToolTip=s.GameDirectory??L.BrowseGameTip;
             Text("SetupTitle").Text=welcome?L.ConnectGame:L.Integration;
-            Btn("SwitchKey").Content=learning==2?L.PressButton:keyName+"   ›";
-            Btn("SwitchKey").IsEnabled=ready;
+            var key=Btn("SwitchKey");
+            bool listening=learning==2, set=s.Bindings[2]>=0;
+            Paint(key,listening?"yellow":"plate",listening?"ink":"white");
+            key.Content=listening?(object)L.PressButton:set?KeyFace(s.Bindings[2],Ink("dim"),true):(object)L.Assign;
+            key.Padding=new Thickness(12,0,set && !listening?4:12,0);
+            key.IsEnabled=ready;
+            System.Windows.Automation.AutomationProperties.SetName(key,listening?L.PressButton:keyName);
             bool missing=s.LayoutInUse!=null && s.LayoutInUse.Problem==null && !ready;
             Btn("Later").Content=welcome?L.Later:L.Back;
             Btn("Install").Content=linked?L.Uninstall:L.Install;
-            Btn("Install").Background=Color(linked?"#323436":"#FF854B");
-            Btn("Install").Foreground=Color(linked?"#ECEDEA":"#111213");
+            Paint(Btn("Install"),linked?"plate":"white",linked?"white":"ink");
             Btn("Install").IsEnabled=missing || (ready && s.GameDirectory!=null && (linked || s.Bindings[2]>=0));
             if (missing) Btn("Install").Content=L.Begin;
             Text("SetupHint").Text=learning>=0?L.LearnHint :
@@ -93,8 +95,8 @@ namespace RadioPilot {
             } catch (Exception ex) { Note(ex.Message); }
         }
         ContextMenu Menu(Button owner) {
-            return new ContextMenu{PlacementTarget=owner,Placement=PlacementMode.Bottom,MinWidth=owner.ActualWidth,
-                Background=Color("#282A2D"),Foreground=Color("#EEEEEC"),BorderBrush=Color("#414345"),FontSize=14};
+            return new ContextMenu{PlacementTarget=owner,Placement=PlacementMode.Bottom,VerticalOffset=4,MinWidth=owner.ActualWidth,
+                HasDropShadow=false,Style=(Style)win.Resources["MenuPlate"]};
         }
         void ProfileMenu() {
             if (!CanConfigure()) return;

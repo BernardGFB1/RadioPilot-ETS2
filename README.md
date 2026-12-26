@@ -1,7 +1,7 @@
 <h1 align="center">RadioPilot for Euro Truck Simulator 2</h1>
 
 <p align="center">
-  <a href="https://github.com/BernardGFB1/RadioPilot-ETS2/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/BernardGFB1/RadioPilot-ETS2?style=flat-square&amp;label=release&amp;color=ff854b&amp;labelColor=25282b"></a>
+  <a href="https://github.com/BernardGFB1/RadioPilot-ETS2/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/BernardGFB1/RadioPilot-ETS2?style=flat-square&amp;label=release&amp;color=0b5aa6&amp;labelColor=25282b"></a>
   <a href="https://github.com/BernardGFB1/RadioPilot-ETS2/releases"><img alt="Total release downloads" src="https://img.shields.io/github/downloads/BernardGFB1/RadioPilot-ETS2/total?style=flat-square&amp;label=downloads&amp;color=256966&amp;labelColor=25282b"></a>
 </p>
 

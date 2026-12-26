@@ -44,12 +44,9 @@ namespace RadioPilot {
             Btn("CancelLanguage").Content=L.Cancel;
             foreach (string lang in new[]{"pl","en"}) {
                 bool active=lang==code;
-                Btn(lang).Background=Color(active?"#302621":"#222426");
-                Btn(lang).BorderBrush=Color(active?"#FF854B":"#353739");
-                Get<FrameworkElement>(lang+"Mark").Visibility=active?Visibility.Visible:Visibility.Hidden;
-                Text(lang+"System").Text=L.System;
-                Text(lang+"System").Visibility=lang==CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
-                    ?Visibility.Visible:Visibility.Collapsed;
+                LightSign(lang,active);
+                Get<Border>(lang+"Field").Background=active?Ink("white"):Color("#8D9395");
+                Text(lang+"System").Text=lang==CultureInfo.CurrentUICulture.TwoLetterISOLanguageName?L.System:"";
             }
         }
 

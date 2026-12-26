@@ -1,26 +1,49 @@
-# RadioPilot 2.2 dla Euro Truck Simulator 2
+<h1 align="center">RadioPilot do Euro Truck Simulator 2</h1>
 
-[English guide](../README.md) · Windows 10/11 x64 · Polski / English
+<p align="center">
+  <a href="https://github.com/BernardGFB1/RadioPilot-ETS2/releases/latest"><img alt="Najnowsza wersja" src="https://img.shields.io/github/v/release/BernardGFB1/RadioPilot-ETS2?style=flat-square&amp;label=wersja&amp;color=0b5aa6&amp;labelColor=25282b"></a>
+  <a href="https://github.com/BernardGFB1/RadioPilot-ETS2/releases"><img alt="Łączna liczba pobrań" src="https://img.shields.io/github/downloads/BernardGFB1/RadioPilot-ETS2/total?style=flat-square&amp;label=pobrania&amp;color=256966&amp;labelColor=25282b"></a>
+</p>
 
-**Wybierz Code → Download ZIP, rozpakuj całość i uruchom `RadioPilot.exe` z głównego folderu.** Zostaw folder `files` obok programu.
+<p align="center">
+  Jednym przyciskiem na kierownicy przełączysz się między radiem ETS2 a <strong>Spotify</strong> lub <strong>Apple Music</strong>.<br>Tym samym krzyżakiem zmienisz stację, przełączysz utwór i ustawisz głośność.
+</p>
 
-RadioPilot działa w tle w Windows. Jeden przycisk na kierownicy przełącza sterowanie między radiem gry i aplikacją Spotify lub Apple Music. Pozostałe cztery przyciski zmieniają stację, utwór lub głośność w wybranym źródle.
+<p align="center">
+  <a href="https://github.com/BernardGFB1/RadioPilot-ETS2/releases/latest"><img src="download-pl.png" width="256" alt="Pobierz najnowsze wydanie RadioPilot dla Windows"></a>
+</p>
 
-![Sterowanie i przypisania kierownicy](sterowanie.png)
+<p align="center">
+  Windows 10 / 11 x64 &nbsp;·&nbsp; <a href="https://github.com/BernardGFB1/RadioPilot-ETS2/releases/download/v2.2.0/RadioPilot-2.2.zip">Pobierz ZIP (v2.2.0)</a> &nbsp;·&nbsp; <a href="../README.md">English</a>
+</p>
 
-## Pierwsze uruchomienie
+W sekcji **Assets** wybierz ZIP z nazwą **RadioPilot**. Rozpakuj całe archiwum i uruchom **`RadioPilot.exe`**. Zostaw folder `files` obok programu.
 
-1. Rozpakuj cały folder ZIP w miejscu, w którym możesz zapisywać pliki. Jeśli używasz wcześniejszej wersji, zamknij ją również w zasobniku obok zegara.
-2. Podłącz kierownicę. Powinna działać w panelu kontrolerów Windows (`joy.cpl`) i być wybrana w ustawieniach sterowania ETS2. Jeśli masz nowy profil, najpierw uruchom grę, ustaw kierownicę, zapisz profil i zamknij ETS2.
-3. Uruchom RadioPilot.exe. [Wybierz język](language.png) i zatwierdź. Na polskim Windowsie program domyślnie zaznacza **Polski**, w pozostałych przypadkach **English**. Wybór zapamięta na kolejne uruchomienia. Zmienisz go ikoną globusa na pasku tytułu. Jeśli integracja jest już aktywna w jedynym wykrytym profilu, od razu zobaczysz sterowanie. W pozostałych przypadkach przy pierwszym uruchomieniu pojawi się „Połącz z Euro Truck Simulator 2”. Możesz wybrać „Później” i wrócić przez „Ustawienia”.
-4. Sprawdź nazwę profilu Steam lub lokalnego, folder gry i kontroler u góry. Listy pozwalają wybrać inne urządzenie z profilu lub ręcznie wskazać pliki `controls.sii` i `bin\win_x64\eurotrucks2.exe`. Przy kilku profilach wybierz ten, z którego korzystasz podczas jazdy. RadioPilot zapamiętuje wybór.
-5. Program odczyta przyciski radia. Jeśli któregoś brakuje, wybierz „Rozpocznij instalację”, następnie „Przypisz” obok brakującej funkcji i naciśnij odpowiedni przycisk lub kierunek krzyżaka. Uzupełnij wszystkie cztery przed zamknięciem programu. Przycisk zmiany źródła możesz wybrać osobno. Kliknij jego nazwę i wciśnij wolny przycisk. Esc anuluje. Numer w sterowniku może być mniejszy o jeden.
-6. Przy zamkniętej grze wybierz „Zainstaluj w ETS2”. Sprawdź podsumowanie przed potwierdzeniem. Program skopiuje bibliotekę RadioPilotInput.dll do `bin\win_x64\plugins` i zmieni cztery funkcje radia w wybranym profilu. Oryginał zachowa obok jako `controls.sii.RadioPilot.DATA-GODZINA.bak`. Gra może przy starcie zapytać o włączenie wtyczek SDK.
-7. W zakładce „Sterowanie” kliknij „Test przycisków”. Naciśnij po kolei przyciski. Sprawdź numer w polu „Ostatnie wejście” oraz podświetlenia funkcji. Rysunek jest schematem. Test nie wysyła poleceń do odtwarzacza. Zakończ go przed jazdą. Utrata aktywności okna również kończy test.
+## Co się stanie, gdy naciśniesz →?
+
+| Radio ETS2 · Następna stacja | Spotify lub Apple Music · Następny utwór |
+| :---: | :---: |
+| [![Krzyżak G923 w prawo wybiera następną stację radia](radio-pl.png)](radio-pl.png) | [![Krzyżak G923 w prawo przełącza na kolejny utwór w Spotify](music-pl.png)](music-pl.png) |
+
+W tym przykładzie **Przycisk 1** na Logitech G923 przełącza źródło. Na swojej kierownicy wybierz dowolny wolny przycisk. Zrzuty pokazują przykładowy profil i utwór. Kliknij obraz, aby go powiększyć.
+
+## Konfiguracja kierownicy
+
+1. **Zapisz profil ETS2.** Podłącz kierownicę, skonfiguruj ją w grze, zapisz profil i zamknij ETS2. Jeśli masz uruchomioną starszą wersję RadioPilot, zamknij ją w zasobniku obok zegara.
+2. **[Wybierz język](language.png).** Na polskim Windowsie program domyślnie zaznacza **Polski**, w pozostałych przypadkach **English**. Wybór możesz zmienić ikoną globusa na pasku tytułu.
+3. **Wybierz profil i kierownicę, których używasz w grze.** Jeśli program ich nie wykryje, wskaż plik profilu `controls.sii` oraz plik gry `bin\win_x64\eurotrucks2.exe`. Możesz kliknąć **Później** i wrócić przez **Ustawienia**.
+4. **Sprawdź cztery przypisania radia.** Jeśli któregoś brakuje, kliknij **Rozpocznij instalację**, a następnie **Przypisz** przy brakującej funkcji. Naciśnij przycisk lub kierunek krzyżaka. Do funkcji **Przełącz źródło** wybierz osobny, wolny przycisk. Esc anuluje przypisywanie.
+5. **Kliknij Zainstaluj w ETS2** przy zamkniętej grze. Przed potwierdzeniem sprawdź podsumowanie. RadioPilot utworzy kopię `controls.sii` obok oryginału, zmieni cztery przypisania radia w wybranym profilu i skopiuje `RadioPilotInput.dll` do `bin\win_x64\plugins`. Lista stacji w `live_streams.sii` pozostanie bez zmian.
+
+<p align="center">
+  <a href="setup-pl.png"><img src="setup-pl.png" width="640" alt="Ustawienia RadioPilot z profilem Steam, przyciskiem zmiany źródła na G923 i opcją instalacji w ETS2"></a>
+</p>
 
 ## Pierwsza jazda
 
-Włącz odtwarzacz Windows, wybierz utwór i wstrzymaj go. Wybierz tę samą aplikację w lewym panelu RadioPilot. Zminimalizuj RadioPilot do zasobnika i uruchom ETS2. Włącz wybraną stację. Program zaczyna w trybie radia. Najpierw przetestuj działanie na postoju.
+- W zakładce **Sterowanie** włącz **Test przycisków**. Sprawdź podświetlenia funkcji i zakończ test. W trakcie testu RadioPilot nie wysyła poleceń do odtwarzacza.
+- W aplikacji Spotify lub Apple Music na Windows włącz utwór i wstrzymaj go. Wybierz ten sam odtwarzacz w RadioPilot i zminimalizuj program do zasobnika.
+- Uruchom ETS2. Jeśli gra zapyta o wtyczki SDK, włącz je. Wybierz stację radiową. Kierownica zaczyna w trybie radia. Na postoju, przy aktywnym oknie gry, zwolnij pozostałe przyciski i kliknij przycisk zmiany źródła.
 
 | Czynność | Radio ETS2 | Spotify lub Apple Music |
 |---|---|---|
@@ -30,30 +53,39 @@ Włącz odtwarzacz Windows, wybierz utwór i wstrzymaj go. Wybierz tę samą apl
 | Przytrzymaj przycisk źródła około sekundy | Włącz lub wyłącz radio | Wstrzymaj lub wznów muzykę |
 | Przytrzymaj przycisk źródła dwie sekundy | Przełącz samo radio | Przełącz samo radio bez zmiany sterowania |
 
-Klikaj przycisk źródła przy zwolnionych pozostałych czterech przyciskach, w aktywnym oknie ETS2. Zmiana źródła trwa do potwierdzenia przez wtyczkę. Zwykłe kliknięcie trwa poniżej 600 ms, funkcja pauzy od 600 do 1699 ms, a korekta radia od 1700 ms. Przytrzymanie kierunku głośności powtarza zmianę o 2, 5 lub 10 punktów procentowych w mikserze Windows.
+**Grają oba źródła albo panuje cisza?** Przytrzymaj przycisk zmiany źródła przez dwie sekundy i puść. Gra pozwala przełączyć radio, ale nie informuje wtyczki, czy stacja gra. Po ręcznej zmianie w menu gry dźwięk może się rozminąć z tym, która tablica świeci w RadioPilot na niebiesko.
 
-**Gdy grają oba źródła lub panuje cisza**, przytrzymaj przycisk zmiany źródła przez dwie sekundy i puść. Wtyczka wysyła polecenie przełączenia radia. SDK gry nie przekazuje jego aktualnego stanu. Wyłączenie stacji w menu może rozminąć się ze stanem zakładanym przez aplikację. Widok aktywnego źródła pokazuje, czym steruje kierownica.
+Przytrzymanie kierunku głośności powtarza zmianę o 2, 5 lub 10 punktów procentowych w mikserze Windows. Wielkość kroku wybierzesz w **Ustawieniach**.
 
-## Zgodność i rozwiązywanie problemów
+## Zgodność i pomoc
 
-- Windows 10/11 x64 z .NET Framework 4.8, gra w wersji x64 i urządzenie DirectInput. Obsługiwane są pojedyncze przyciski 1–128 i cztery kierunki każdego z maksymalnie czterech krzyżaków. Zmiana źródła wymaga oddzielnego zwykłego przycisku. Wszystkie funkcje jednego układu muszą być na tym samym kontrolerze. Złożone kombinacje i osie nie są obsługiwane. W profilu z kilkoma kontrolerami wybierz właściwy z listy u góry.
-- Obsługę innych układów sprawdzono na profilach testowych. Dotychczasowe sterowanie w grze sprawdzono na Logitech G923. Nie ma gwarancji zgodności ze wszystkimi modelami.
-- Jeśli kierownicy nie widać, sprawdź sterownik i wybrany kontroler w ustawieniach gry, zamknij grę, a następnie wybierz „Wczytaj ponownie”. Przycisk odświeżania obok nazwy urządzenia ponownie wykrywa sprzęt. W przypadku konfliktu wybierz inny przycisk. RadioPilot sprawdza bezpośrednie przypisania urządzenia w profilu, ale nie wykrywa wszystkich skrótów zewnętrznych aplikacji.
-- W trybie integracji cztery funkcje radia zależą od przypisań ETS2. Zmiana przypisań w grze lub synchronizacja Steam może nadpisać warunki. Przy zmianie profilu ręcznie wybierz ten sam profil w programie. Zanim poprawisz instalację, zamknij grę.
-- Gdy brakuje dostępu do folderu gry, sprawdź uprawnienia do zapisu. Wtyczka o innej zawartości nie jest automatycznie nadpisywana. W razie potrzeby usuń poprzednią integrację narzędziem z jej oryginalnego pakietu.
-- Obsługiwane są lokalne aplikacje Windows. Wersje w przeglądarce i Spotify Connect na innym urządzeniu nie są obsługiwane. Okładka, informacje o utworze i dostępne komendy zależą od odtwarzacza. Zmiana poziomu dotyczy miksera wybranej aplikacji i może różnić się od jej własnego suwaka.
-- Nakładka najlepiej działa w oknie bez ramek. Przy problemach z komunikacją sprawdź w `game.log.txt` wpis `[RadioPilot] Source switch v2 ready`. Zamykanie programu zwalnia przyciski na rzecz gry, ale nie zatrzymuje muzyki w Windows.
+- Wymagane są Windows 10 lub 11 x64, .NET Framework 4.8, 64-bitowa wersja ETS2 i kontroler DirectInput. Sterowanie w grze sprawdzono na Logitech G923. Inne układy przycisków sprawdzono na profilach testowych.
+- Program obsługuje przyciski 1–128 i cztery kierunki na maksymalnie czterech krzyżakach. Wszystkie funkcje jednego układu muszą być na tym samym kontrolerze. Złożone kombinacje i osie nie są obsługiwane.
+- Używaj aplikacji Spotify lub Apple Music na komputerze. Odtwarzanie w przeglądarce i Spotify Connect na innym urządzeniu nie są obsługiwane. Okładka, informacje o utworze i dostępne polecenia zależą od odtwarzacza.
+- Zmiana przypisań w grze lub synchronizacja Steam Cloud może nadpisać ustawienia. Zamknij grę i wczytaj właściwy profil w RadioPilot. Jeśli program wykryje inną wersję wtyczki, odłącz ją najpierw za pomocą oryginalnego pakietu.
+- Nakładka najlepiej działa w oknie bez ramek. Przy problemach z komunikacją sprawdź w `game.log.txt` wpis `[RadioPilot] Source switch v2 ready`. Zamknięcie RadioPilot zwalnia przyciski na rzecz gry, ale nie zatrzymuje muzyki w Windows.
+- Przy aktualizacji z 2.1 do 2.2 zamknij poprzednią aplikację w zasobniku. Jeśli chcesz zachować preferencje, przed pierwszym uruchomieniem skopiuj swój plik `ustawienia.xml` obok nowego EXE. Obie wersje korzystają z tej samej wtyczki.
 
-## Cofanie integracji
+<details>
+<summary>Nie widzę kierownicy lub profilu</summary>
 
-Zamknij ETS2. W „Ustawieniach” wybierz odpowiedni profil i kontroler. Kliknij „Odłącz profil”. Program usunie rozpoznane warunki RadioPilot i utworzy kopię stanu sprzed odłączenia. Jeśli w pozostałych wykrytych profilach nie ma warunków integracji, usunie też zgodną wtyczkę. Przy niestandardowych katalogach innych profili sprawdź osobno ich konfigurację. W razie potrzeby oryginał controls.sii można odzyskać z pliku .bak przy zamkniętej grze.
+Jeśli widzisz [pusty panel sterowania](sterowanie.png), sprawdź urządzenie w panelu kontrolerów Windows (`joy.cpl`). Wybierz kierownicę w ETS2, zapisz profil i zamknij grę. W RadioPilot wybierz **Ustawienia → Wczytaj ponownie**. Jeśli masz kilka kontrolerów, wybierz właściwy z listy u góry.
 
-Przy aktualizacji z wersji 2.1 możesz zachować preferencje. Zamknij poprzednią aplikację w zasobniku, skopiuj swój plik `ustawienia.xml` obok nowego EXE i dopiero wtedy uruchom RadioPilot. Wtyczka pozostała taka sama jak w wersji 2.1.
+</details>
 
-RadioPilot zapisuje ustawienia lokalnie w `ustawienia.xml` obok EXE. Nie udostępniaj tego pliku innym graczom. Zawiera lokalne ścieżki, wybór profilu i identyfikatory urządzeń. Korzystaj z czystej paczki ZIP.
+<details>
+<summary>Jak odłączyć profil lub odzyskać kopię ustawień?</summary>
+
+Zamknij ETS2. W „Ustawieniach” wybierz odpowiedni profil i kontroler. Kliknij „Odłącz profil”. Program usunie rozpoznane warunki RadioPilot i utworzy kopię stanu sprzed odłączenia. Jeśli w pozostałych wykrytych profilach nie ma warunków integracji, usunie też zgodną wtyczkę. Przy niestandardowych katalogach innych profili sprawdź osobno ich konfigurację. W razie potrzeby oryginał `controls.sii` można odzyskać z pliku `.bak` przy zamkniętej grze.
+
+</details>
+
+[Zgłoś problem](https://github.com/BernardGFB1/RadioPilot-ETS2/issues/new), podając model kierownicy, wersję RadioPilot i kroki potrzebne do odtworzenia błędu. Zachowaj `ustawienia.xml` dla siebie. Plik zawiera lokalne ścieżki, wybór profilu i identyfikatory urządzeń.
 
 ## Dla programistów
 
-Wymagane są Visual Studio 2022 Build Tools z MSVC, MSBuild i Roslyn, Windows SDK z Windows.winmd, .NET Framework 4.8 i Windows PowerShell. Rozpakuj [SCS SDK 1.17](https://download.eurotrucksimulator2.com/scs_sdk_1_17.zip) do `source\build\sdk`. Plik scssdk_input.h powinien trafić do source\build\sdk\include. Uruchom `source\build.cmd`, aby utworzyć folder source\build\package i wykonać testy logiki, instalacji na danych testowych i komunikacji z DLL. Program `source\build\WindowTest.exe` sprawdza interfejs w sesji Windows.
+Wymagane są Visual Studio 2022 Build Tools z MSVC, MSBuild i Roslyn, Windows SDK z Windows.winmd, .NET Framework 4.8 i Windows PowerShell. Rozpakuj [SCS SDK 1.17](https://download.eurotrucksimulator2.com/scs_sdk_1_17.zip) do `source\build\sdk`. Sprawdź, czy w tym folderze są pliki `include\scssdk_input.h` i `sdk_license.txt`. Uruchom `source\build.cmd`, aby utworzyć folder `source\build\package` i wykonać testy logiki, instalacji na danych testowych i komunikacji z DLL. Program `source\build\WindowTest.exe` sprawdza interfejs w sesji Windows.
 
-[Warunki w profilu ETS2](https://modding.scssoft.com/wiki/Documentation/Engine/Advanced_input_configuration) rozstrzygają, czy kierunek ma obsługiwać gra. Wtyczka przekazuje stan przez semantical.radiotoggle i korzysta z pamięci współdzielonej. Po 1,5 s bez sygnału programu zwalnia sterowanie. Muzyka jest odtwarzana w zewnętrznej aplikacji. RadioPilot nie zmienia live_streams.sii i nie przesyła dźwięku.
+[Warunki w profilu ETS2](https://modding.scssoft.com/wiki/Documentation/Engine/Advanced_input_configuration) rozstrzygają, czy kierunek ma obsługiwać gra. Wtyczka przekazuje stan przez `semantical.radiotoggle` i korzysta z pamięci współdzielonej. Po 1,5 s bez sygnału programu zwalnia sterowanie. Muzyka jest odtwarzana w zewnętrznej aplikacji. RadioPilot nie zmienia `live_streams.sii` i nie przesyła dźwięku.
+
+RadioPilot jest niezależnym projektem społecznościowym.

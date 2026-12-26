@@ -1,90 +1,145 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
- Title="RadioPilot • ETS2" Width="920" Height="660" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanMinimize" Background="#141516" Foreground="#F6F5F1" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ Title="RadioPilot" Width="920" Height="660" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanMinimize" Background="#151718" Foreground="#F4F5F5" FontFamily="Bahnschrift, Segoe UI" FontSize="15" UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal">
  <shell:WindowChrome.WindowChrome>
-  <shell:WindowChrome CaptionHeight="53" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0"/>
+  <shell:WindowChrome CaptionHeight="48" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0"/>
  </shell:WindowChrome.WindowChrome>
  <Window.Resources>
-  <SolidColorBrush x:Key="dim" Color="#A2A5A9"/>
+  <!-- Asphalt neutrals. Blue marks the active route, yellow a temporary state, as on real road signs. -->
+  <SolidColorBrush x:Key="road" Color="#151718"/>
+  <SolidColorBrush x:Key="plate" Color="#26292A"/>
+  <SolidColorBrush x:Key="steel" Color="#3C4143"/>
+  <SolidColorBrush x:Key="line" Color="#1AFFFFFF"/>
+  <SolidColorBrush x:Key="white" Color="#F4F5F5"/>
+  <SolidColorBrush x:Key="dim" Color="#A9AEB0"/>
+  <SolidColorBrush x:Key="ink" Color="#141617"/>
+  <SolidColorBrush x:Key="blue" Color="#0B5AA6"/>
+  <SolidColorBrush x:Key="yellow" Color="#F5C400"/>
+  <SolidColorBrush x:Key="green" Color="#3DAA6B"/>
+  <!-- Record label and volume in the player. -->
   <SolidColorBrush x:Key="accent" Color="#FF854B"/>
   <Style TargetType="Button">
-   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#F1F1EF"/>
-   <Setter Property="Height" Value="36"/><Setter Property="Padding" Value="9,0"/><Setter Property="FontSize" Value="14"/>
-   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{StaticResource white}"/>
+   <Setter Property="Height" Value="36"/><Setter Property="Padding" Value="12,0"/><Setter Property="FontSize" Value="15"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="BorderThickness" Value="0"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-    <Border Name="Surface" CornerRadius="5" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
-    </Border>
+    <Grid Name="Body">
+     <Border CornerRadius="6" Background="{TemplateBinding Background}"/>
+     <Border Name="Hover" CornerRadius="6" Background="White" Opacity="0"/>
+     <Border Name="Ring" CornerRadius="6" BorderBrush="{StaticResource white}" BorderThickness="2" Visibility="Hidden"/>
+     <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}">
+      <!-- Bahnschrift sits high in its line box. This centres plain labels by eye. -->
+      <ContentPresenter.Resources><Style TargetType="TextBlock"><Setter Property="Padding" Value="0,2,0,0"/></Style></ContentPresenter.Resources>
+     </ContentPresenter>
+    </Grid>
     <ControlTemplate.Triggers>
-     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".72"/></Trigger>
-     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".52"/></Trigger>
-     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".42"/></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="Opacity" Value=".1"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Hover" Property="Opacity" Value=".18"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Body" Property="Opacity" Value=".4"/></Trigger>
     </ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
-   <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="BorderThickness" Value="0"/>
   </Style>
   <Style TargetType="CheckBox">
-   <Setter Property="Foreground" Value="#ECECEA"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="{StaticResource white}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="40"/>
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
-    <DockPanel LastChildFill="True">
-     <Border Name="Track" DockPanel.Dock="Right" Background="#484B4E" CornerRadius="11" Width="36" Height="20">
-      <Ellipse Name="Dot" Width="14" Height="14" Margin="3" HorizontalAlignment="Left" Fill="#E9E9E7"/>
-     </Border><ContentPresenter VerticalAlignment="Center"/>
+    <DockPanel LastChildFill="True" Background="Transparent">
+     <Grid DockPanel.Dock="Right" Width="40" Height="24" Margin="0,0,-2,0">
+      <Border Name="Ring" CornerRadius="8" BorderBrush="{StaticResource white}" BorderThickness="1" Visibility="Hidden"/>
+      <Border Name="Track" Background="{StaticResource steel}" CornerRadius="6" Width="36" Height="20">
+       <Border Name="Knob" Width="14" Height="14" CornerRadius="4" Margin="3" HorizontalAlignment="Left" Background="{StaticResource dim}"/>
+      </Border>
+     </Grid>
+     <ContentPresenter VerticalAlignment="Center"/>
     </DockPanel>
     <ControlTemplate.Triggers>
-     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Dot" Property="HorizontalAlignment" Value="Right"/><Setter TargetName="Dot" Property="Fill" Value="#151515"/><Setter TargetName="Track" Property="Background" Value="{StaticResource accent}"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/><Setter TargetName="Knob" Property="Background" Value="{StaticResource white}"/><Setter TargetName="Track" Property="Background" Value="{StaticResource blue}"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Visibility" Value="Visible"/></Trigger>
     </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="MenuRow" TargetType="MenuItem">
+   <Setter Property="Foreground" Value="{StaticResource white}"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="MenuItem">
+    <Border Name="Row" CornerRadius="4" Height="36" Padding="8,0,16,0" Background="Transparent">
+     <DockPanel>
+      <TextBlock Name="Tick" Width="24" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center" Visibility="Hidden"/>
+      <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center"/>
+     </DockPanel>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="{StaticResource line}"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Tick" Property="Visibility" Value="Visible"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="MenuPlate" TargetType="ContextMenu">
+   <Setter Property="Foreground" Value="{StaticResource white}"/><Setter Property="FontFamily" Value="Bahnschrift, Segoe UI"/><Setter Property="FontSize" Value="15"/>
+   <Setter Property="ItemContainerStyle" Value="{StaticResource MenuRow}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu">
+    <Border Background="#2F3334" CornerRadius="8" Padding="4" BorderBrush="{StaticResource line}" BorderThickness="1"><ItemsPresenter/></Border>
    </ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style x:Key="Hint" TargetType="TextBlock">
-   <Setter Property="Foreground" Value="{StaticResource dim}"/><Setter Property="FontSize" Value="13"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+   <Setter Property="Foreground" Value="{StaticResource dim}"/><Setter Property="FontSize" Value="14"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/>
   </Style>
-  <Style x:Key="Kicker" TargetType="TextBlock" BasedOn="{StaticResource Hint}">
-   <Setter Property="FontSize" Value="11"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontFamily" Value="Consolas"/>
+  <Style x:Key="Icon" TargetType="TextBlock">
+   <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="16"/><Setter Property="VerticalAlignment" Value="Center"/>
   </Style>
   <Style x:Key="Small" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-   <Setter Property="Foreground" Value="{StaticResource dim}"/><Setter Property="Padding" Value="5,0"/>
+   <Setter Property="Foreground" Value="{StaticResource dim}"/><Setter Property="FontSize" Value="14"/><Setter Property="Height" Value="32"/>
   </Style>
   <Style x:Key="Picker" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-   <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Background" Value="#242628"/><Setter Property="Height" Value="40"/><Setter Property="Padding" Value="13,0"/>
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Background" Value="{StaticResource plate}"/><Setter Property="Height" Value="52"/><Setter Property="Padding" Value="12,0"/>
   </Style>
   <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-   <Setter Property="Foreground" Value="#151515"/><Setter Property="Background" Value="{StaticResource accent}"/><Setter Property="Height" Value="42"/><Setter Property="Padding" Value="18,0"/>
+   <Setter Property="Foreground" Value="{StaticResource ink}"/><Setter Property="Background" Value="{StaticResource white}"/><Setter Property="Height" Value="40"/><Setter Property="Padding" Value="20,0"/>
   </Style>
-  <Geometry x:Key="Arrow">M0,0 L5,5 10,0</Geometry>
+  <!-- A sign is a plate with a line running just inside its edge. -->
+  <Style x:Key="Sign" TargetType="Border">
+   <Setter Property="CornerRadius" Value="12"/><Setter Property="Padding" Value="4"/><Setter Property="Background" Value="{StaticResource plate}"/>
+  </Style>
+  <Style x:Key="Edge" TargetType="Border">
+   <Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="10"/><Setter Property="BorderThickness" Value="2"/><Setter Property="BorderBrush" Value="{StaticResource steel}"/>
+  </Style>
  </Window.Resources>
  <Viewbox Stretch="Uniform">
- <Grid Width="920" Height="660" Background="#151617">
-  <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition/><RowDefinition Height="44"/></Grid.RowDefinitions>
-  <Border Background="#101112" BorderBrush="#2D2E30" BorderThickness="0,0,0,1">
-   <Grid Margin="25,0,12,0">
-    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-     <Path Fill="{StaticResource accent}" Data="M0,15 L5,4 H10 L5,15 Z M7,20 L16,0 H21 L12,20 Z M16,16 L21,5 H26 L21,16 Z" VerticalAlignment="Center"/>
-     <TextBlock Text="RadioPilot" Margin="9,0,0,2" FontSize="19" FontWeight="Bold" VerticalAlignment="Center"/>
+ <Grid Width="920" Height="660" Background="{StaticResource road}">
+  <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition/><RowDefinition Height="36"/></Grid.RowDefinitions>
+  <Grid Margin="24,0,8,0">
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Grid Width="22" Height="22">
+     <Border CornerRadius="5" Background="{StaticResource blue}"/>
+     <Path Stroke="{StaticResource white}" StrokeThickness="3.2" Data="M8,18.5 V3.5"/>
+     <Path Stroke="{StaticResource white}" StrokeThickness="2.2" Data="M8,16.5 C8,11.5 15.5,12.5 15.5,6"/>
+    </Grid>
+    <TextBlock Text="RadioPilot" Margin="10,2,0,0" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+    <StackPanel Name="Navigation" Margin="28,0,0,0" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+     <Button Name="HomeTab" Height="32" Content="{DynamicResource uiControls}"/>
+     <Button Name="ConfigTab" Height="32" Margin="4,0,0,0" Content="{DynamicResource uiSettings}"/>
     </StackPanel>
-    <StackPanel Name="Navigation" Margin="360,0,0,0" HorizontalAlignment="Left" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">
-     <Grid Margin="20,0,24,0"><Button Name="HomeTab" Padding="0" Content="{DynamicResource uiControls}"/><Border Name="HomeLine" Height="2" Background="{StaticResource accent}" VerticalAlignment="Bottom"/></Grid>
-     <Grid><Button Name="ConfigTab" Padding="0" Content="{DynamicResource uiSettings}"/><Border Name="ConfigLine" Height="2" Background="{StaticResource accent}" VerticalAlignment="Bottom"/></Grid>
-    </StackPanel>
-    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
-     <Button Name="Language" Style="{StaticResource Small}" Margin="0,0,14,0">
-      <StackPanel Orientation="Horizontal">
-       <Path Stroke="#B8BBBC" StrokeThickness="1.15" Data="M0,8 A8,8 0 1 1 16,8 A8,8 0 1 1 0,8 M0,8 H16 M8,0 C3,3 3,13 8,16 C13,13 13,3 8,0Z"/>
-       <TextBlock Name="LanguageCode" Margin="7,0,0,0" FontSize="13"/>
-      </StackPanel>
-     </Button>
-     <Button Name="Min" Width="40" ToolTip="{DynamicResource uiMinimize}" Style="{StaticResource Small}"><Path Stroke="#C0C2C5" StrokeThickness="1.3" Data="M0,0 H12"/></Button>
-     <Button Name="Exit" Width="40" ToolTip="{DynamicResource uiClose}" Style="{StaticResource Small}"><Path Stroke="#C0C2C5" StrokeThickness="1.3" Data="M0,0 L11,11 M11,0 L0,11"/></Button>
-    </StackPanel>
-   </Grid>
-  </Border>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+    <Button Name="Language" Style="{StaticResource Small}" Margin="0,0,8,0">
+     <StackPanel Orientation="Horizontal">
+      <TextBlock Style="{StaticResource Icon}" Text="&#xE774;"/>
+      <TextBlock Name="LanguageCode" Margin="8,0,0,0"/>
+     </StackPanel>
+    </Button>
+    <Button Name="Min" Width="40" Padding="0" ToolTip="{DynamicResource uiMinimize}" Style="{StaticResource Small}"><TextBlock Style="{StaticResource Icon}" FontSize="10" Text="&#xE921;"/></Button>
+    <Button Name="Exit" Width="40" Padding="0" ToolTip="{DynamicResource uiClose}" Style="{StaticResource Small}"><TextBlock Style="{StaticResource Icon}" FontSize="10" Text="&#xE8BB;"/></Button>
+   </StackPanel>
+  </Grid>
+  <Border Grid.Row="1" Height="1" VerticalAlignment="Top" Background="{StaticResource line}" Panel.ZIndex="1"/>
   <Grid Grid.Row="1" Name="Workspace">
    <Grid.ColumnDefinitions><ColumnDefinition Width="385"/><ColumnDefinition/></Grid.ColumnDefinitions>
    <Border BorderBrush="#303133" BorderThickness="0,0,1,0" Background="#1B1C1E">
     <Grid ClipToBounds="True">
      <Image Name="Aura" Opacity=".17" Stretch="UniformToFill" Margin="-70" RenderOptions.BitmapScalingMode="LowQuality"><Image.Effect><BlurEffect Radius="90"/></Image.Effect></Image>
      <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#071B1C1E"/><GradientStop Color="#FF1B1C1E" Offset=".85"/></LinearGradientBrush></Border.Background></Border>
-     <StackPanel Margin="26,16,26,0">
+     <StackPanel Margin="26,26,26,0">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,18">
        <Button Name="Spotify" Width="115" ToolTip="{DynamicResource uiSpotifyControl}">
         <StackPanel Orientation="Horizontal"><Grid Width="19" Height="19"><Ellipse Fill="{Binding Foreground,ElementName=Spotify}"/><Path Stroke="#1B1C1E" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M3.3,6.6 Q10,4 16,7.8 M4,9.8 Q10,7.6 15,10.8 M5,12.7 Q10,11 14,13.7"/></Grid><TextBlock Margin="8,0,0,0" Text="Spotify"/></StackPanel>
@@ -107,9 +162,9 @@
       <TextBlock Name="Song" Margin="0,21,0,2" Text="{DynamicResource uiWaiting}" FontWeight="SemiBold" FontSize="23" TextTrimming="CharacterEllipsis" TextAlignment="Center"/>
       <TextBlock Name="Artist" Style="{StaticResource Hint}" FontSize="14" TextAlignment="Center" Height="22"/>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,19,0,16">
-       <Button Name="Prev" Style="{StaticResource Small}" Width="60" Height="50" ToolTip="{DynamicResource uiPrevious}"><Path Fill="#EAEAE8" Data="M0,0 H3 V16 H0Z M4,8 L17,0 V16Z"/></Button>
+       <Button Name="Prev" Style="{StaticResource Small}" Padding="0" Width="60" Height="50" ToolTip="{DynamicResource uiPrevious}"><Path Fill="#EAEAE8" Data="M0,0 H3 V16 H0Z M4,8 L17,0 V16Z"/></Button>
        <Button Name="Play" Width="52" Height="52" Padding="0" Margin="10,0" ToolTip="{DynamicResource uiPlayHint}"><Grid Width="52" Height="52"><Ellipse Fill="#F5F3EE"/><Path Name="PlayIcon" Fill="#141516" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M0,0 L16,10 0,20Z"/></Grid></Button>
-       <Button Name="Next" Style="{StaticResource Small}" Width="60" Height="50" ToolTip="{DynamicResource uiNext}"><Path Fill="#EAEAE8" Data="M14,0 H17 V16 H14Z M0,0 L13,8 0,16Z"/></Button>
+       <Button Name="Next" Style="{StaticResource Small}" Padding="0" Width="60" Height="50" ToolTip="{DynamicResource uiNext}"><Path Fill="#EAEAE8" Data="M14,0 H17 V16 H14Z M0,0 L13,8 0,16Z"/></Button>
       </StackPanel>
       <Grid Margin="10,0">
        <Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition/><ColumnDefinition Width="34"/><ColumnDefinition Width="44"/></Grid.ColumnDefinitions>
@@ -119,117 +174,166 @@
         <Border Name="Level" Height="4" HorizontalAlignment="Left" CornerRadius="2" Background="{StaticResource accent}" Width="0"/>
        </Grid>
        <Button Name="Raise" Grid.Column="2" Padding="0" ToolTip="{DynamicResource uiLouder}"><Grid Width="20" Height="16"><Path Fill="#BFC2C3" Data="M0,5 H4 L10,0 V16 L4,11 H0Z"/><Path Stroke="#BFC2C3" StrokeThickness="1.6" Data="M13,5 Q16,8 13,11 M16,2 Q22,8 16,14"/></Grid></Button>
-       <TextBlock Name="Volume" Text="—" Grid.Column="3" FontSize="13" FontFamily="Consolas" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+       <TextBlock Name="Volume" Text="—" Grid.Column="3" FontSize="14" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right"/>
       </Grid>
      </StackPanel>
     </Grid>
    </Border>
-   <Grid Grid.Column="1" Margin="31,18,31,0">
-    <Grid.RowDefinitions><RowDefinition Height="43"/><RowDefinition/></Grid.RowDefinitions>
-    <Grid>
+   <Grid Grid.Column="1" Margin="24,8,24,0">
+    <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid Margin="-8,0,-8,0">
      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
-     <Button Name="Devices" HorizontalContentAlignment="Stretch" Padding="0,0,10,0" ToolTip="{DynamicResource uiChooseDevice}">
-      <DockPanel><Ellipse Name="Led" Width="7" Height="7" Fill="#8591A7" Margin="0,0,10,0"/>
-       <Path DockPanel.Dock="Right" Data="{StaticResource Arrow}" Stroke="#C5C6C7" StrokeThickness="1.5" VerticalAlignment="Center"/>
-       <TextBlock Name="DeviceName" Text="{DynamicResource uiPlugWheel}" FontSize="16" TextTrimming="CharacterEllipsis" Margin="0,0,12,1"/>
+     <Button Name="Devices" Height="48" Padding="8,0" HorizontalContentAlignment="Stretch" ToolTip="{DynamicResource uiChooseDevice}">
+      <DockPanel>
+       <TextBlock DockPanel.Dock="Right" Style="{StaticResource Icon}" Foreground="{StaticResource dim}" FontSize="12" Text="&#xE70D;"/>
+       <StackPanel Margin="0,0,8,0">
+        <TextBlock Name="DeviceName" Text="{DynamicResource uiPlugWheel}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+         <Ellipse Name="Led" Width="8" Height="8" Fill="{StaticResource steel}" Margin="0,0,8,0"/>
+         <TextBlock Name="Connection" Text="{DynamicResource uiScanning}" Style="{StaticResource Hint}"/>
+        </StackPanel>
+       </StackPanel>
       </DockPanel>
      </Button>
-     <Button Name="Refresh" Grid.Column="1" Style="{StaticResource Small}" ToolTip="{DynamicResource uiRefresh}"><Path Stroke="#B8BBBD" StrokeThickness="1.6" Data="M14,8 A7,7 0 1 1 12,2 L14,4 M14,-1 V4 H9"/></Button>
+     <Button Name="Refresh" Grid.Column="1" Height="40" Padding="0" Style="{StaticResource Small}" ToolTip="{DynamicResource uiRefresh}"><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;"/></Button>
     </Grid>
-    <Grid Grid.Row="1" Name="ControlsPage">
+    <Grid Grid.Row="1" Name="ControlsPage" Margin="0,8,0,0">
      <StackPanel>
-      <Grid Height="199">
-       <Canvas Name="WheelArt" Width="220" Height="196" HorizontalAlignment="Left" Margin="-9,0,0,0"/>
-       <StackPanel VerticalAlignment="Center" Margin="239,0,0,0">
-        <TextBlock Text="{DynamicResource uiSourceHeading}" Style="{StaticResource Kicker}" Foreground="{StaticResource accent}"/>
-        <TextBlock Name="Mapping" FontSize="27" FontWeight="SemiBold" Margin="0,1,0,17" TextTrimming="CharacterEllipsis"/>
-        <TextBlock Text="{DynamicResource uiLastInput}" Style="{StaticResource Hint}"/>
-        <TextBlock Name="LastInput" Text="{DynamicResource uiPress}" FontSize="15" Margin="0,3,0,0"/>
-       </StackPanel>
+      <Grid Height="188">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="188"/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <Viewbox><Canvas Name="WheelArt" Width="232" Height="232"/></Viewbox>
+       <!-- Two signs on one pair of posts. The lit one is what the wheel controls. -->
+       <Grid Grid.Column="2">
+        <Grid.RowDefinitions><RowDefinition Height="88"/><RowDefinition Height="12"/><RowDefinition Height="88"/></Grid.RowDefinitions>
+        <Border Grid.Row="1" Width="8" Margin="48,0,0,0" HorizontalAlignment="Left" Background="{StaticResource steel}"/>
+        <Border Grid.Row="1" Width="8" Margin="0,0,48,0" HorizontalAlignment="Right" Background="{StaticResource steel}"/>
+        <Border Name="RadioSign" Style="{StaticResource Sign}">
+         <Border Name="RadioEdge" Style="{StaticResource Edge}">
+          <DockPanel>
+           <Viewbox Width="56" Height="56" Margin="0,0,16,0"><Canvas Name="RadioArt" Width="64" Height="64"/></Viewbox>
+           <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="{DynamicResource uiRadio}" FontSize="20" FontWeight="SemiBold"/>
+            <Grid Height="28">
+             <TextBlock Name="RadioHint" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+             <ContentControl Name="RadioExit" Focusable="False" VerticalAlignment="Center"/>
+            </Grid>
+           </StackPanel>
+          </DockPanel>
+         </Border>
+        </Border>
+        <Border Grid.Row="2" Name="PlayerSign" Style="{StaticResource Sign}">
+         <Border Name="PlayerEdge" Style="{StaticResource Edge}">
+          <DockPanel>
+           <Viewbox Width="56" Height="56" Margin="0,0,16,0"><Canvas Name="PlayerArt" Width="64" Height="64"/></Viewbox>
+           <StackPanel VerticalAlignment="Center">
+            <TextBlock Name="PlayerName" FontSize="20" FontWeight="SemiBold"/>
+            <Grid Height="28">
+             <TextBlock Name="PlayerHint" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+             <ContentControl Name="PlayerExit" Focusable="False" VerticalAlignment="Center"/>
+            </Grid>
+           </StackPanel>
+          </DockPanel>
+         </Border>
+        </Border>
+       </Grid>
       </Grid>
-      <Grid Margin="0,7,0,7" Height="27">
-       <TextBlock Text="{DynamicResource uiBindings}" Style="{StaticResource Kicker}" VerticalAlignment="Center"/>
-       <Button Name="TestMode" Style="{StaticResource Small}" Padding="0" Height="26" FontSize="13" HorizontalAlignment="Right" Content="{DynamicResource uiTest}" ToolTip="{DynamicResource uiTestHint}"/>
+      <Grid Height="40" Margin="0,8,0,0">
+       <TextBlock Text="{DynamicResource uiBindings}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+       <Button Name="TestMode" Style="{StaticResource Small}" HorizontalAlignment="Right" Content="{DynamicResource uiTest}" ToolTip="{DynamicResource uiTestHint}"/>
       </Grid>
       <StackPanel Name="Rows"/>
+      <Border BorderBrush="{StaticResource line}" BorderThickness="0,1,0,0">
+       <DockPanel Height="43">
+        <ContentControl Name="LastInput" DockPanel.Dock="Right" Focusable="False" VerticalAlignment="Center"/>
+        <TextBlock Text="{DynamicResource uiLastInput}" Style="{StaticResource Hint}" VerticalAlignment="Center"/>
+       </DockPanel>
+      </Border>
      </StackPanel>
     </Grid>
-    <Grid Grid.Row="1" Name="SettingsPage" Visibility="Collapsed">
-     <StackPanel Margin="0,13,0,0">
-      <Grid Height="30">
-       <TextBlock Name="SetupTitle" FontSize="19" FontWeight="SemiBold" Text="{DynamicResource uiIntegration}"/>
-       <Button Name="Import" HorizontalAlignment="Right" Style="{StaticResource Small}" Padding="0" Height="28" FontSize="13" Content="{DynamicResource uiReload}"/>
-      </Grid>
-      <Button Name="Profile" Style="{StaticResource Picker}" Margin="0,11,0,7" ToolTip="{DynamicResource uiProfileHint}">
-       <DockPanel><Path DockPanel.Dock="Right" Data="{StaticResource Arrow}" Stroke="#C5C6C7" StrokeThickness="1.5" VerticalAlignment="Center"/>
-        <TextBlock Text="{DynamicResource uiProfile}" Style="{StaticResource Hint}" Width="82"/><TextBlock Name="ProfileName" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/></DockPanel>
-      </Button>
-      <Button Name="Folder" Style="{StaticResource Picker}" ToolTip="{DynamicResource uiFindGame}">
-       <DockPanel><Path DockPanel.Dock="Right" Data="M0,2 H6 L8,4 H16 V14 H0 Z" Stroke="#CFD0CD" StrokeThickness="1.3" VerticalAlignment="Center"/>
-        <TextBlock Text="{DynamicResource uiGame}" Style="{StaticResource Hint}" Width="82"/><TextBlock Name="GameFolder" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/></DockPanel>
-      </Button>
-      <Grid Height="49">
-       <TextBlock Text="{DynamicResource uiSwitch}" VerticalAlignment="Center"/>
-       <Button Name="SwitchKey" HorizontalAlignment="Right" Foreground="{StaticResource accent}" Padding="0"/>
-      </Grid>
-      <TextBlock Name="SetupHint" Style="{StaticResource Hint}" TextWrapping="Wrap" Height="51" LineHeight="17" VerticalAlignment="Top"/>
-      <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
-       <Button Name="Install" Style="{StaticResource Primary}" Content="{DynamicResource uiInstall}"/>
-       <Button Name="Later" Style="{StaticResource Small}" Margin="16,0,0,0" Content="{DynamicResource uiLater}"/>
+     <Grid Grid.Row="1" Name="SettingsPage" Visibility="Collapsed" Margin="0,16,0,0">
+      <StackPanel>
+       <Grid Height="40">
+        <TextBlock Name="SetupTitle" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Text="{DynamicResource uiIntegration}"/>
+        <Button Name="Import" HorizontalAlignment="Right" Style="{StaticResource Small}" Margin="0,0,-12,0" Content="{DynamicResource uiReload}"/>
+       </Grid>
+       <Grid Margin="0,8,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Button Name="Profile" Style="{StaticResource Picker}" ToolTip="{DynamicResource uiProfileHint}">
+         <DockPanel><TextBlock DockPanel.Dock="Right" Style="{StaticResource Icon}" Foreground="{StaticResource dim}" FontSize="12" Text="&#xE70D;"/>
+          <StackPanel><TextBlock Text="{DynamicResource uiProfile}" Style="{StaticResource Hint}" FontSize="12"/><TextBlock Name="ProfileName" TextTrimming="CharacterEllipsis" Margin="0,2,8,0"/></StackPanel></DockPanel>
+        </Button>
+        <Button Name="Folder" Grid.Column="2" Style="{StaticResource Picker}" ToolTip="{DynamicResource uiFindGame}">
+         <DockPanel><TextBlock DockPanel.Dock="Right" Style="{StaticResource Icon}" Foreground="{StaticResource dim}" Text="&#xF12B;"/>
+          <StackPanel><TextBlock Text="{DynamicResource uiGame}" Style="{StaticResource Hint}" FontSize="12"/><TextBlock Name="GameFolder" TextTrimming="CharacterEllipsis" Margin="0,2,8,0"/></StackPanel></DockPanel>
+        </Button>
+       </Grid>
+       <Grid Height="60">
+        <TextBlock Text="{DynamicResource uiSwitch}" VerticalAlignment="Center"/>
+        <Button Name="SwitchKey" HorizontalAlignment="Right" Background="{StaticResource plate}" Padding="12,0,4,0"/>
+       </Grid>
+       <TextBlock Name="SetupHint" Style="{StaticResource Hint}" TextWrapping="Wrap" Height="60" LineHeight="20" VerticalAlignment="Top"/>
+       <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+        <Button Name="Install" Style="{StaticResource Primary}" Content="{DynamicResource uiInstall}"/>
+        <Button Name="Later" Style="{StaticResource Small}" Height="40" Margin="8,0,0,0" Content="{DynamicResource uiLater}"/>
+       </StackPanel>
+       <Border Height="1" Background="{StaticResource line}" Margin="0,24,0,16"/>
+       <Grid Height="40">
+        <TextBlock VerticalAlignment="Center" Text="{DynamicResource uiStep}"/>
+        <Border Background="{StaticResource plate}" CornerRadius="6" Padding="2" Height="28" HorizontalAlignment="Right">
+         <StackPanel Orientation="Horizontal">
+          <Button Name="S2" Content="2%" Width="48" Height="24" Padding="0" FontSize="14"/><Button Name="S5" Content="5%" Width="48" Height="24" Padding="0" FontSize="14"/><Button Name="S10" Content="10%" Width="48" Height="24" Padding="0" FontSize="14"/>
+         </StackPanel>
+        </Border>
+       </Grid>
+       <CheckBox Name="OnlyGame" Content="{DynamicResource uiOnlyGame}"/>
+       <CheckBox Name="Overlay" Content="{DynamicResource uiOverlay}"/>
       </StackPanel>
-      <Border Height="1" Background="#363739" Margin="0,21,0,16"/>
-      <Grid Height="35">
-       <TextBlock VerticalAlignment="Center" Text="{DynamicResource uiStep}"/>
-       <UniformGrid Columns="3" HorizontalAlignment="Right" Width="168">
-        <Button Name="S2" Content="2%" Margin="1,0" Height="30"/><Button Name="S5" Content="5%" Margin="1,0" Height="30"/><Button Name="S10" Content="10%" Margin="1,0" Height="30"/>
-       </UniformGrid>
-      </Grid>
-      <CheckBox Name="OnlyGame" Margin="0,16,0,0" Content="{DynamicResource uiOnlyGame}"/>
-      <CheckBox Name="Overlay" Margin="0,18,0,0" Content="{DynamicResource uiOverlay}"/>
-     </StackPanel>
-    </Grid>
+     </Grid>
    </Grid>
   </Grid>
-  <Border Name="StatusBar" Grid.Row="2" Background="#101112" BorderBrush="#2D2E30" BorderThickness="0,1,0,0">
-   <DockPanel Margin="25,0">
-    <Button Name="Help" Style="{StaticResource Small}" FontSize="13" Content="{DynamicResource uiHelp}" DockPanel.Dock="Right" Padding="10,0,0,0"/>
-    <TextBlock Name="Connection" Text="{DynamicResource uiScanning}" VerticalAlignment="Center" Style="{StaticResource Hint}"/>
-    <Border Width="1" Height="13" Margin="16,0" Background="#444648"/>
+  <Border Name="StatusBar" Grid.Row="2" BorderBrush="{StaticResource line}" BorderThickness="0,1,0,0">
+   <DockPanel Margin="24,0,12,0">
+    <Button Name="Help" Style="{StaticResource Small}" Height="28" Content="{DynamicResource uiHelp}" DockPanel.Dock="Right"/>
     <TextBlock Name="Notice" VerticalAlignment="Center" Style="{StaticResource Hint}"/>
    </DockPanel>
   </Border>
   <Grid Name="LanguagePage" Grid.Row="1" Grid.RowSpan="2" Visibility="Collapsed">
-   <StackPanel Width="370" VerticalAlignment="Center" Margin="0,0,0,34">
-    <TextBlock Name="LanguageTitle" FontSize="29" FontWeight="SemiBold"/>
-    <TextBlock Name="LanguageHint" Style="{StaticResource Hint}" FontSize="14" Margin="0,6,0,26"/>
-    <Button Name="pl" Style="{StaticResource Picker}" Padding="18,0" Height="64" Margin="0,0,0,10" BorderThickness="1">
-     <DockPanel VerticalAlignment="Center">
-      <TextBlock Text="PL" FontFamily="Consolas" FontSize="16" Width="44" Foreground="#AEB0B3" VerticalAlignment="Center"/>
-      <Grid DockPanel.Dock="Right" Width="18" Height="18">
-       <Ellipse Stroke="#82878B" StrokeThickness="1.25"/>
-       <Ellipse Name="plMark" Fill="#FF854B" Width="10" Height="10"/>
-      </Grid>
-      <StackPanel>
-       <TextBlock Text="Polski" FontSize="16"/>
-       <TextBlock Name="plSystem" Style="{StaticResource Hint}" FontWeight="Normal"/>
-      </StackPanel>
-     </DockPanel>
-    </Button>
-    <Button Name="en" Style="{StaticResource Picker}" Padding="18,0" Height="64" Margin="0,0,0,10" BorderThickness="1">
-     <DockPanel VerticalAlignment="Center">
-      <TextBlock Text="EN" FontFamily="Consolas" FontSize="16" Width="44" Foreground="#AEB0B3" VerticalAlignment="Center"/>
-      <Grid DockPanel.Dock="Right" Width="18" Height="18">
-       <Ellipse Stroke="#82878B" StrokeThickness="1.25"/>
-       <Ellipse Name="enMark" Fill="#FF854B" Width="10" Height="10"/>
-      </Grid>
-      <StackPanel>
-       <TextBlock Text="English" FontSize="16"/>
-       <TextBlock Name="enSystem" Style="{StaticResource Hint}" FontWeight="Normal"/>
-      </StackPanel>
-     </DockPanel>
-    </Button>
-    <Button Name="ApplyLanguage" Style="{StaticResource Primary}" Margin="0,15,0,0"/>
-    <Button Name="CancelLanguage" Style="{StaticResource Small}" Margin="0,8,0,0"/>
+   <StackPanel Width="584" VerticalAlignment="Center" Margin="0,0,0,48">
+    <TextBlock Name="LanguageTitle" FontSize="28" FontWeight="SemiBold"/>
+    <TextBlock Name="LanguageHint" Style="{StaticResource Hint}" FontSize="15" Margin="0,4,0,24"/>
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <Button Name="pl" Height="136" Padding="0" HorizontalContentAlignment="Stretch">
+      <Border Name="plSign" Style="{StaticResource Sign}" Height="136">
+       <Border Name="plEdge" Padding="14" Style="{StaticResource Edge}">
+        <Grid>
+         <Border Name="plField" Background="{StaticResource white}" CornerRadius="4" Width="48" Height="36" HorizontalAlignment="Left" VerticalAlignment="Top"><TextBlock Text="PL" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource ink}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+         <StackPanel VerticalAlignment="Bottom">
+          <TextBlock Text="Polski" FontSize="22" FontWeight="SemiBold"/>
+          <TextBlock Name="plSystem" FontSize="14" Opacity=".8" Height="20"/>
+         </StackPanel>
+        </Grid>
+       </Border>
+      </Border>
+     </Button>
+     <Button Name="en" Grid.Column="2" Height="136" Padding="0" HorizontalContentAlignment="Stretch">
+      <Border Name="enSign" Style="{StaticResource Sign}" Height="136">
+       <Border Name="enEdge" Padding="14" Style="{StaticResource Edge}">
+        <Grid>
+         <Border Name="enField" Background="{StaticResource white}" CornerRadius="4" Width="48" Height="36" HorizontalAlignment="Left" VerticalAlignment="Top"><TextBlock Text="EN" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource ink}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+         <StackPanel VerticalAlignment="Bottom">
+          <TextBlock Text="English" FontSize="22" FontWeight="SemiBold"/>
+          <TextBlock Name="enSystem" FontSize="14" Opacity=".8" Height="20"/>
+         </StackPanel>
+        </Grid>
+       </Border>
+      </Border>
+     </Button>
+    </Grid>
+    <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+     <Button Name="ApplyLanguage" Style="{StaticResource Primary}"/>
+     <Button Name="CancelLanguage" Style="{StaticResource Small}" Height="40" Margin="8,0,0,0"/>
+    </StackPanel>
    </StackPanel>
   </Grid>
  </Grid>

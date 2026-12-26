@@ -45,7 +45,7 @@ namespace RadioPilot {
         int learning = -1;
         bool connected, reading, game, busy, refreshing, closed;
         long expires, nextScan, nextUpdate, focusCheck, dismiss;
-        int pendingVolume;
+        int pendingVolume, shown=-1;
         List<Device> devices = new List<Device>();
         Device selected;
         T Get<T>(string name) where T:class => (T)win.FindName(name);
@@ -61,7 +61,7 @@ namespace RadioPilot {
             Note(testing?L.Testing:configuring?
                 (linked?L.Linked:L.Setup):
                 linked?keyName+L.Shortcuts:
-                s.LayoutInUse!=null && s.LayoutInUse.Missing>0?L.AssignMissing:
+                s.LayoutInUse!=null && s.LayoutInUse.Problem==null && s.LayoutInUse.Missing>0?L.AssignMissing:
                 s.Imported?L.OpenSettings:L.AssignHint,0);
             dismiss = 0;
         }
@@ -88,7 +88,7 @@ namespace RadioPilot {
                             ui.s.Split=false;
                             ui.Page(true);
                             ui.Text("ProfileName").Text=L.DemoProfile;
-                            ui.Text("GameFolder").Text="Euro Truck Simulator 2   /   win_x64";
+                            ui.Text("GameFolder").Text="Euro Truck Simulator 2";
                         }
                         ui.Preview(args[1]); return 0;
                     }
@@ -170,7 +170,7 @@ namespace RadioPilot {
             win.Loaded += (o,e) => {
                 tray = new Forms.NotifyIcon {
                     Icon = System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location),
-                    Text = "RadioPilot • ETS2", Visible = true
+                    Text = "RadioPilot", Visible = true
                 };
                 var menu = new Forms.ContextMenuStrip();
                 menu.Items.Add(L.TrayOpen, null, (a,b) => Restore());
@@ -203,24 +203,20 @@ namespace RadioPilot {
             catch { Note(L.SaveError,15000); }
         }
         void BuildRows() {
-            string[] icons={"M3,3 V17 M16,3 L6,10 16,17 Z","M17,3 V17 M4,3 L14,10 4,17 Z",
-                "M2,6 H17 L13,2 M18,14 H3 L7,18","M2,8 H6 L11,4 V16 L6,12 H2Z M15,8 Q17,10 15,12",
-                "M2,8 H6 L11,4 V16 L6,12 H2Z M14,8 Q16,10 14,12 M17,5 Q21,10 17,15"};
             foreach(int index in new[]{2,0,1,4,3}) {
                 int i=index;
-                var row=new Grid{Height=47};
-                row.Children.Add(new Border{BorderBrush=Color("#303133"),BorderThickness=new Thickness(0,1,0,0)});
-                var icon=new Canvas{Width=22,Height=20,HorizontalAlignment=HorizontalAlignment.Left};
-                ShapePath(icon,icons[i],null,"#ABB0B3",1.5);
-                row.Children.Add(icon);
-                row.Children.Add(rowLabels[i]=new TextBlock{Margin=new Thickness(36,0,0,0),VerticalAlignment=VerticalAlignment.Center});
-                var key=keys[i]=new Button{HorizontalAlignment=HorizontalAlignment.Right,Height=29,MinWidth=105,
-                    FontWeight=FontWeights.Normal,FontSize=13};
+                var row=new Grid{Height=44};
+                row.Children.Add(new Border{BorderBrush=Ink("line"),BorderThickness=new Thickness(0,1,0,0)});
+                row.Children.Add(rowLabels[i]=new TextBlock{FontSize=16,Padding=new Thickness(0,2,0,0),VerticalAlignment=VerticalAlignment.Center});
+                var key=keys[i]=new Button{FontSize=14};
                 key.Click+=(o,e)=>StartLearning(i);
-                var clear=clearButtons[i]=new Button{HorizontalAlignment=HorizontalAlignment.Right,Content="×",FontSize=18,
+                var clear=clearButtons[i]=new Button{Width=32,Margin=new Thickness(0,0,4,0),Padding=new Thickness(0),
+                    Content=new TextBlock{Text="\uE711",Style=(Style)win.Resources["Icon"],FontSize=12},
                     Style=(Style)win.Resources["Small"],ToolTip=L.Clear};
                 clear.Click+=(o,e)=>{s.Bind(i,-1); CancelLearn(); Save();};
-                row.Children.Add(key);row.Children.Add(clear);
+                var pair=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Center};
+                pair.Children.Add(clear); pair.Children.Add(key);
+                row.Children.Add(pair);
                 Get<StackPanel>("Rows").Children.Add(row);
             }
         }
@@ -241,33 +237,43 @@ namespace RadioPilot {
             } else s.Bind(learning,k);
             CancelLearn(); Save(); Note(L.Assigned+Wheel.Label(k));
         }
-        void Toggle(Button b,bool active) {
-            b.Background=Color(active?"#FF854B":"#27292B");
-            b.Foreground=Color(active?"#171719":"#DEDEDD");
+        // Paints a segment, tab or key in one of the sign colours.
+        void Paint(Button b,string back,string face) {
+            b.Background=back==null?Brushes.Transparent:Ink(back);
+            b.Foreground=Ink(face);
         }
         void ShowSettings() {
+            ShowSigns();
             Btn("Spotify").Foreground=Color(s.Player==0?"#FFFFFF":"#96989B");
             Btn("Apple").Foreground=Color(s.Player==1?"#FFFFFF":"#96989B");
-            foreach(var step in new[]{2,5,10}) Toggle(Btn("S"+step),s.Step==step);
+            foreach(var step in new[]{2,5,10}) Paint(Btn("S"+step),s.Step==step?"white":null,s.Step==step?"ink":"white");
             Check("OnlyGame").IsChecked=s.OnlyGame; Check("Overlay").IsChecked=s.Overlay;
-            Text("Mapping").Text=testing?L.TestMode:linked?Source:s.Imported?L.Unlinked:Player.Names[s.Player];
             Btn("TestMode").Content=testing?L.StopTest:L.Test;
-            Btn("TestMode").Foreground=Color(testing?"#FF854B":"#B4B5B6");
+            Paint(Btn("TestMode"),testing?"yellow":null,testing?"ink":"dim");
+            Btn("TestMode").Margin=new Thickness(0,0,testing?0:-12,0);
             for(int i=0;i<5;i++) {
                 bool source=ready && i==2;
                 bool edit=!s.Imported || source || (s.LayoutInUse?.CanAdd(i)??false);
-                keys[i].Content=learning==i?L.PressNow:Wheel.Label(s.Bindings[i])+(source?"   ›":"");
+                int key=s.Bindings[i];
                 keys[i].IsHitTestVisible=keys[i].Focusable=edit;
                 keys[i].Cursor=edit?Cursors.Hand:Cursors.Arrow;
                 keys[i].ToolTip=L.Change;
-                keys[i].Margin=new Thickness(0,0,s.Imported?0:30,0);
-                clearButtons[i].Visibility=s.Imported?Visibility.Collapsed:Visibility.Visible;
-                if (s.Imported && !ready && i==2) keys[i].Content="—";
+                clearButtons[i].Visibility=!s.Imported && key>=0?Visibility.Visible:Visibility.Collapsed;
                 rowLabels[i].Text=s.Imported && i==2?L.Switch:s.Imported && !music && i<2?
                     (i==0?L.PrevStation:L.NextStation):labels[i];
-                Toggle(keys[i], learning==i);
-                if (!edit) keys[i].Background=Brushes.Transparent;
-                if (learning!=i) keys[i].Foreground=Color(source?"#FF9B67":"#BBBEC1");
+                Paint(keys[i],learning==i?"yellow":edit?"plate":null,learning==i?"ink":"dim");
+                tiles[i]=null;
+                if (learning==i) keys[i].Content=L.PressNow;
+                else if (s.Imported && !ready && i==2 || key<0 && !edit) keys[i].Content="—";
+                else if (key<0) { keys[i].Content=L.Assign; keys[i].Foreground=Ink("white"); }
+                else {
+                    var face=KeyFace(key,Ink("dim"),i==2);
+                    tiles[i]=(Border)face.Children[1];
+                    keys[i].Content=face;
+                }
+                keys[i].Padding=new Thickness(12,0,tiles[i]!=null?4:12,0);
+                System.Windows.Automation.AutomationProperties.SetName(keys[i],learning==i?L.PressNow:Wheel.Label(key));
+                PaintKey(i);
             }
             ConfigurationText();
         }
@@ -279,14 +285,14 @@ namespace RadioPilot {
                 foreach(var layout in layouts) {
                     var found=devices.FirstOrDefault(x=>x.Id==layout.Id);
                     string name=found?.Name??L.Disconnected;
-                    var item=new MenuItem{Header=layout.Alias+"   ·   "+name+"   ·   "+(layout.Ready?"4/4":layout.Keys.Where((k,i)=>i!=2 && k>=0).Count()+"/4"),
+                    var item=new MenuItem{Header=layout.Alias+", "+name+", "+(layout.Ready?"4/4":layout.Keys.Where((k,i)=>i!=2 && k>=0).Count()+"/4"),
                         IsChecked=layout.Id==s.Instance,ToolTip=layout.Id.ToString()};
                     item.Click+=(o,e)=>{ s.Select(layout); CancelLearn(); Scan(true); Save(); };
                     menu.Items.Add(item);
                 }
             } else {
                 foreach(var d in devices) {
-                    var item=new MenuItem{Header=d.Name+"  ·  "+d.Id.ToString().Substring(0,8),IsChecked=d.Id==s.Instance};
+                    var item=new MenuItem{Header=d.Name+" ("+d.Id.ToString().Substring(0,8)+")",IsChecked=d.Id==s.Instance};
                     item.Click+=(o,e)=>{ s.Instance=d.Id; s.Product=d.Product; Scan(true); Save(); };
                     menu.Items.Add(item);
                 }
@@ -320,10 +326,10 @@ namespace RadioPilot {
         }
         void SetConnection(bool ok) {
             reading=ok;
-            if (!ok) { Highlight(false); Text("LastInput").Text="—"; }
+            if (!ok) Highlight(false);
+            LastInput(ok?L.Press:"—");
             Text("Connection").Text=ok?L.Connected:selected==null?L.NoController:L.NoInput;
-            if (ok) Text("LastInput").Text=L.Press;
-            Get<System.Windows.Shapes.Ellipse>("Led").Fill=Color(ok?"#67E3AA":"#FFB068");
+            Get<System.Windows.Shapes.Ellipse>("Led").Fill=Ink(ok?"green":selected==null?"steel":"yellow");
         }
         void Tick(object sender,EventArgs e) {
             long now=clock.ElapsedMilliseconds;
@@ -350,9 +356,9 @@ namespace RadioPilot {
                     Highlight(true);
                     bool passive=choosingLanguage || testing || (configuring && win.IsActive) || learning>=0;
                     if (passive || s.Imported && !s.Split)
-                        wheel.Tick(now,s,false,true,k=>{ Text("LastInput").Text=Wheel.Label(k); if (learning>=0) Learn(k); },null);
+                        wheel.Tick(now,s,false,true,k=>{ LastInput(k); if (learning>=0) Learn(k); },null);
                     else {
-                        for(int i=0;i<5;i++) if (lit[i]) { Text("LastInput").Text=Wheel.Label(s.Bindings[i]); break; }
+                        for(int i=0;i<5;i++) if (lit[i]) { if (shown!=s.Bindings[i]) LastInput(s.Bindings[i]); break; }
                         if(s.Split) wheel.SplitTick(now,s,!switching && (!s.OnlyGame || game),music && plugin.Music && plugin.Alive,
                             WheelCommand,()=>ChangeSource(false),()=>ChangeSource(true));
                         else wheel.Tick(now,s,!s.OnlyGame || game,false,null,WheelCommand);
@@ -370,10 +376,10 @@ namespace RadioPilot {
             if (active && !s.Split && (s.Imported || s.Installed)) { DefaultNote(); return; }
             if (!s.OnlyGame || active) Run(command);
         }
-        void Report(string message) {
+        void Report(string message,bool warning=true) {
             if (closed) return;
             Note(message);
-            if (s.Overlay && Native.GameActive()!=0) hud.Toast("RadioPilot",message,false);
+            if (s.Overlay && Native.GameActive()!=0) hud.Toast("RadioPilot",message,false,warning);
         }
         async void ChangeSource(bool powerOnly) {
             if (switching || busy || closed) return;
@@ -384,7 +390,7 @@ namespace RadioPilot {
             try {
                 if (powerOnly) {
                     bool ok=await plugin.SendTo(pid,2);
-                    Report(ok?L.PowerChanged:L.NoResponse);
+                    Report(ok?L.PowerChanged:L.NoResponse,!ok);
                     return;
                 }
                 if (!music && !await player.Available(p)) {
@@ -407,7 +413,9 @@ namespace RadioPilot {
                         Report(L.ResumeFailed); return;
                     }
                 }
-                Report(L.Source+Source);
+                if (closed) return;
+                Note(L.Source+Source);
+                if (s.Overlay && Native.GameActive()!=0) hud.Toast(L.SourceName,Source,false);
             } catch (Exception) { Report(L.CheckPlugin); }
             finally {
                 switching=false;
@@ -434,6 +442,7 @@ namespace RadioPilot {
             var cover=Get<Image>("Cover");
             cover.Source=t.Art;
             Get<Image>("Aura").Source=t.Art;
+
             cover.Visibility=t.Art==null?Visibility.Collapsed:Visibility.Visible;
             ((Grid)cover.Parent).Children[0].Visibility=t.Art==null?Visibility.Visible:Visibility.Hidden;
         }
@@ -465,25 +474,26 @@ namespace RadioPilot {
             if (volume ? pendingVolume>=3 : busy) return;
             if (volume) pendingVolume++; else busy=true;
             string msg=labels[(int)cmd];
-            bool track=false;
+            bool track=false, failed=false;
             try {
                 if (volume) {
                     var v=await player.Volume(p,delta!=0?delta:cmd==Cmd.Up?s.Step:-s.Step);
                     if (p!=s.Player) return;
                     Level(v.Item1,v.Item2);
+                    failed=v.Item1<0;
                     msg=v.Item1==-2?L.MixerUnavailable:
                         v.Item1<0?L.NoAudio:
                         L.Volume+v.Item1+"%"+(v.Item2?L.MutedWindows:"");
                 } else {
                     string error=await player.Transport(p,cmd);
-                    track=error==null; msg=error??msg;
+                    track=error==null; failed=!track; msg=error??msg;
                     nextUpdate=clock.ElapsedMilliseconds+350;
                 }
-            } catch (Exception) { msg=L.CommandError; }
+            } catch (Exception) { failed=true; msg=L.CommandError; }
             finally { if (volume) pendingVolume--; else busy=false; }
             if (closed || p!=s.Player) return;
-            Note(Player.Names[p]+"   •   "+msg);
-            if (s.Overlay && Native.GameActive()!=0) hud.Toast(Player.Names[p],msg,track);
+            Note(Player.Names[p]+": "+msg);
+            if (s.Overlay && Native.GameActive()!=0) hud.Toast(Player.Names[p],msg,track,failed);
         }
         void Preview(string path) {
             win.Width=920; win.Height=660;
@@ -492,7 +502,7 @@ namespace RadioPilot {
             var root=(FrameworkElement)win.Content;
 
             var surface=new Grid{Background=win.Background, Resources=win.Resources};
-            TextElement.SetForeground(surface,win.Foreground); TextElement.SetFontSize(surface,14); surface.UseLayoutRounding=true; TextOptions.SetTextFormattingMode(surface,TextFormattingMode.Display);
+            TextElement.SetForeground(surface,win.Foreground); TextElement.SetFontSize(surface,win.FontSize); TextElement.SetFontFamily(surface,win.FontFamily); surface.UseLayoutRounding=true; TextOptions.SetTextFormattingMode(surface,TextFormattingMode.Ideal);
             win.Content=null;
             surface.Children.Add(root);
             surface.Measure(new Size(920,660)); surface.Arrange(new Rect(0,0,920,660)); surface.UpdateLayout();

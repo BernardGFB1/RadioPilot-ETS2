@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  Windows 10 / 11 x64 &nbsp;·&nbsp; <a href="https://github.com/BernardGFB1/RadioPilot-ETS2/releases/download/v2.2.0/RadioPilot-2.2.zip">Direct ZIP (v2.2.0)</a> &nbsp;·&nbsp; <a href="docs/README.pl.md">Polski</a>
+  Windows 10 / 11 x64 &nbsp;·&nbsp; <a href="https://github.com/BernardGFB1/RadioPilot-ETS2/releases/download/v3.1.0/RadioPilot-3.1.zip">Direct ZIP (v3.1.0)</a> &nbsp;·&nbsp; <a href="docs/README.pl.md">Polski</a>
 </p>
 
 Under **Assets**, choose the **RadioPilot** ZIP. Extract the entire archive and run **`RadioPilot.exe`**. Keep the `files` folder next to it.
@@ -65,7 +65,7 @@ Hold a volume button to repeat the adjustment. Choose a step of 2, 5 or 10 perce
 - Up to 128 buttons and four four-way D-pads are supported on one controller. The source switch needs a regular button. Axes and button combinations are unsupported. Choose a button free of other shortcuts.
 - Use the local Windows Spotify or Apple Music app. Browser playback and remote Spotify Connect devices are unsupported. Player metadata and commands depend on the Windows media session. The overlay works best in borderless windowed mode.
 - If the game or Steam Cloud changes your bindings, close ETS2 and reload the profile. Check `game.log.txt` for `[RadioPilot] Source switch v2 ready`. A different plugin binary will not be overwritten. Use the original package to remove it first.
-- Upgrading from 2.1? Close the old copy in the system tray first. To keep your preferences, copy your own `ustawienia.xml` next to the new executable before launch. Versions 2.1 and 2.2 use the same plugin.
+- Upgrading from 2.1 or 2.2? Close the old copy in the system tray first. To keep your preferences, copy your own `ustawienia.xml` next to the new executable before launch. Versions 2.1, 2.2 and 3.1 use the same plugin.
 - Settings stay in `ustawienia.xml` next to the executable. It contains local paths and controller identifiers. Keep it private. RadioPilot uses the player already signed in on your computer.
 
 <details>

@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  Windows 10 / 11 x64 &nbsp;·&nbsp; <a href="https://github.com/BernardGFB1/RadioPilot-ETS2/releases/download/v2.2.0/RadioPilot-2.2.zip">Pobierz ZIP (v2.2.0)</a> &nbsp;·&nbsp; <a href="../README.md">English</a>
+  Windows 10 / 11 x64 &nbsp;·&nbsp; <a href="https://github.com/BernardGFB1/RadioPilot-ETS2/releases/download/v3.1.0/RadioPilot-3.1.zip">Pobierz ZIP (v3.1.0)</a> &nbsp;·&nbsp; <a href="../README.md">English</a>
 </p>
 
 W sekcji **Assets** wybierz ZIP z nazwą **RadioPilot**. Rozpakuj całe archiwum i uruchom **`RadioPilot.exe`**. Zostaw folder `files` obok programu.
@@ -66,7 +66,7 @@ Przytrzymanie kierunku głośności powtarza zmianę o 2, 5 lub 10 punktów proc
 - Używaj aplikacji Spotify lub Apple Music na komputerze. Odtwarzanie w przeglądarce i Spotify Connect na innym urządzeniu nie są obsługiwane. Okładka, informacje o utworze i dostępne polecenia zależą od odtwarzacza.
 - Zmiana przypisań w grze lub synchronizacja Steam Cloud może nadpisać ustawienia. Zamknij grę i wczytaj właściwy profil w RadioPilot. Jeśli program wykryje inną wersję wtyczki, odłącz ją najpierw za pomocą oryginalnego pakietu.
 - Nakładka najlepiej działa w oknie bez ramek. Przy problemach z komunikacją sprawdź w `game.log.txt` wpis `[RadioPilot] Source switch v2 ready`. Zamknięcie RadioPilot zwalnia przyciski na rzecz gry, ale nie zatrzymuje muzyki w Windows.
-- Przy aktualizacji z 2.1 do 2.2 zamknij poprzednią aplikację w zasobniku. Jeśli chcesz zachować preferencje, przed pierwszym uruchomieniem skopiuj swój plik `ustawienia.xml` obok nowego EXE. Obie wersje korzystają z tej samej wtyczki.
+- Przy aktualizacji z 2.1 lub 2.2 zamknij poprzednią aplikację w zasobniku. Jeśli chcesz zachować preferencje, przed pierwszym uruchomieniem skopiuj swój plik `ustawienia.xml` obok nowego EXE. Wersje 2.1, 2.2 i 3.1 korzystają z tej samej wtyczki.
 
 <details>
 <summary>Nie widzę kierownicy lub profilu</summary>

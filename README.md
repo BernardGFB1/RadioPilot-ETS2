@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  Switch between ETS2 radio and <strong>Spotify</strong> or <strong>Apple Music</strong> with one button on your wheel.<br>Use the same D-pad to change stations, skip tracks and adjust volume.
+  Switch between ETS2 radio and <strong>Spotify</strong> or <strong>Apple Music</strong> with one button on your steering wheel.<br>Use the same D-pad to change stations, skip tracks and adjust volume.
 </p>
 
 <p align="center">
